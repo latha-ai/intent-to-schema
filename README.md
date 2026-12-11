@@ -53,15 +53,15 @@ python3 src/run.py --customer <name> \
 
 ## Pipeline steps and inputs
 
-| Step | Input | What it does automatically | Generated output | Review and confirmation |
-|---|---|---|---|---|
-| `01_parse_intent` | `intent.md` | Extracts Markdown sections, business goals, personas, workflows, artifacts, constraints, KPIs, dashboard needs, and unresolved questions into structured requirements. | `business_requirements.json` | Review extracted goals, personas, KPIs, dashboard needs, constraints, and unresolved questions. |
-| `02_profile_sources` | `data.json` | Profiles the declared source catalog: counts entities and sources, records keys, fields, grains, relationships, history availability, event time, and known source gaps. | `source_profile.json` | Review entities, primary keys, fields, grains, relationships, history, and source gaps. |
-| `03_map_business_concepts` | `business_requirements.json` and `source_profile.json` | Scores KPI names and source evidence to propose candidate source entities and fields. It produces candidate fact names, mappings, and unresolved or unmapped statuses; it does not approve a mapping. | `concept_mappings.json` | Confirm that each KPI maps to the intended source entities and fields. Approve or reject candidates and formulas. |
-| `04_validate_grain_relationships` | `source_profile.json` and `concept_mappings.json` | Declares candidate fact grains and checks primary-key coverage, source entity existence, relationship references, and known source gaps. It performs structural validation only; it does not query live data. | `validation_report.json` | Confirm fact grains, key coverage, relationship cardinality, referential integrity, and source coverage. |
-| `05_compile_star_schema` | Concept mappings and validation report | Builds candidate fact and dimension structures, preserves validation status and source lineage, and generates a Mermaid diagram and PostgreSQL DDL skeleton. | `star_schema.json`, `star_schema_ddl.sql`, `star_schema_mermaid.txt` | Review facts, dimensions, measures, additivity, source lineage, and policy-dependent calculations before deployment or publishing. |
-| `06_generate_dashboard_contract` | Parsed intent and compiled star schema | Creates dashboard pages and personas from the extracted requirements, binds available KPI mappings, and defines filters, visuals, and dashboard rules. | `dashboard_contract.json` | Review audience personas, pages, filters, KPI bindings, visuals, drill-through behavior, and access controls. |
-| `07_quality_gate` | Star schema, validation report, and parsed requirements | Checks whether intent was parsed, KPIs have mappings, grains are declared, and blocked or unresolved mappings remain visible. It produces a release status and approval checklist. | `quality_report.json` and `run_summary.json` | Resolve blockers and obtain business and data-owner approval. Do not publish blocked KPIs as computed values. |
+| Step name, inputs, and outputs | What it does automatically | Review and confirmation |
+|---|---|---|
+| **`01_parse_intent`**<br>**Inputs:** `intent.md`<br>**Outputs:** `business_requirements.json` | Extracts Markdown sections, business goals, personas, workflows, artifacts, constraints, KPIs, dashboard needs, and unresolved questions into structured requirements. | Review extracted goals, personas, KPIs, dashboard needs, constraints, and unresolved questions. |
+| **`02_profile_sources`**<br>**Inputs:** `data.json`<br>**Outputs:** `source_profile.json` | Profiles the declared source catalog: counts entities and sources, records keys, fields, grains, relationships, history availability, event time, and known source gaps. | Review entities, primary keys, fields, grains, relationships, history, and source gaps. |
+| **`03_map_business_concepts`**<br>**Inputs:** `business_requirements.json`, `source_profile.json`<br>**Outputs:** `concept_mappings.json` | Scores KPI names and source evidence to propose candidate source entities and fields. It produces candidate fact names, mappings, and unresolved or unmapped statuses; it does not approve a mapping. | Confirm that each KPI maps to the intended source entities and fields. Approve or reject candidates and formulas. |
+| **`04_validate_grain_relationships`**<br>**Inputs:** `source_profile.json`, `concept_mappings.json`<br>**Outputs:** `validation_report.json` | Declares candidate fact grains and checks primary-key coverage, source entity existence, relationship references, and known source gaps. It performs structural validation only; it does not query live data. | Confirm fact grains, key coverage, relationship cardinality, referential integrity, and source coverage. |
+| **`05_compile_star_schema`**<br>**Inputs:** concept mappings, validation report<br>**Outputs:** `star_schema.json`, `star_schema_ddl.sql`, `star_schema_mermaid.txt` | Builds candidate fact and dimension structures, preserves validation status and source lineage, and generates a Mermaid diagram and PostgreSQL DDL skeleton. | Review facts, dimensions, measures, additivity, source lineage, and policy-dependent calculations before deployment or publishing. |
+| **`06_generate_dashboard_contract`**<br>**Inputs:** parsed intent, compiled star schema<br>**Outputs:** `dashboard_contract.json` | Creates dashboard pages and personas from the extracted requirements, binds available KPI mappings, and defines filters, visuals, and dashboard rules. | Review audience personas, pages, filters, KPI bindings, visuals, drill-through behavior, and access controls. |
+| **`07_quality_gate`**<br>**Inputs:** star schema, validation report, parsed requirements<br>**Outputs:** `quality_report.json`, `run_summary.json` | Checks whether intent was parsed, KPIs have mappings, grains are declared, and blocked or unresolved mappings remain visible. It produces a release status and approval checklist. | Resolve blockers and obtain business and data-owner approval. Do not publish blocked KPIs as computed values. |
 
 ## Context engine
 
@@ -124,6 +124,7 @@ is approved for production use.
 
 ## Production Context Engine Architecture
 
+```
 Business Intent
       +
 Approved Ontology / Glossary
@@ -143,3 +144,4 @@ Versioned Semantic Model
 Warehouse Deployment
       ↓
 Dashboard Contract and KPI Publication
+```
