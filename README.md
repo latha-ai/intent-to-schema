@@ -1,5 +1,50 @@
 # Intent-to-Schema
 
+## Main design principle: requirements as executable specifications
+
+The defining design principle is **requirements as spec**.
+
+`intent.md` is not documentation for humans to translate manually after the
+pipeline is complete. It is a versioned, machine-readable intent specification
+that drives the context engine:
+
+```text
+intent specification + source contract
+        ↓
+structured requirements
+        ↓
+semantic and source mappings
+        ↓
+candidate data model
+        ↓
+deterministic validation
+        ↓
+dashboard contract
+        ↓
+human approval
+```
+
+The pipeline interprets explicit requirements for goals, KPIs, users, dashboards,
+workflows, constraints, policies, and unresolved decisions. The source contract
+provides the available entities, keys, grains, fields, relationships, and quality
+constraints. Pipeline stages generate traceable artifacts from those inputs rather
+than embedding customer requirements in Python code.
+
+This enables a governed implementation loop:
+
+1. Define or update the customer requirements in `intent.md`.
+2. Profile the source contract in `data.json`.
+3. Generate candidate requirements and mappings.
+4. Validate structural and business rules.
+5. Require human confirmation for ambiguous or policy-sensitive decisions.
+6. Compile and publish the approved model and dashboard contract.
+7. Re-run the same pipeline when the spec or source contract changes.
+
+This creates a bidirectional link between requirements and implementation:
+requirements specify the expected intent and artifacts, while generated outputs
+provide evidence of what the pipeline interpreted, mapped, validated, and left
+for approval.
+
 The reusable Python pipeline is in [src/](/Users/ssamala/LSWork/intent-to-schema/src).
 Each customer owns its intent, source catalog, and generated pipeline artifacts
 under [data_lakehouse/](/Users/ssamala/LSWork/intent-to-schema/data_lakehouse).
