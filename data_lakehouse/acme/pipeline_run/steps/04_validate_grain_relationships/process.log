@@ -1,0 +1,4 @@
+[2026-12-11T04:22:01+00:00] START 04_validate_grain_relationships - Validate grains, keys and relationships
+[2026-12-11T04:22:01+00:00] INPUT {'source_profile': 'step_02/output/source_profile.json', 'concept_mappings': 'step_03/output/concept_mappings.json'}
+[2026-12-11T04:22:01+00:00] OUTPUT artifact keys=['validated_fact_candidates', 'relationship_validation', 'issues']
+[2026-12-11T04:22:01+00:00] COMPLETE elapsed_ms=0

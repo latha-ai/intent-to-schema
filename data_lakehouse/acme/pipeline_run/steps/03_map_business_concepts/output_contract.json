@@ -1,0 +1,6 @@
+{
+  "step": "03_map_business_concepts",
+  "title": "Map business concepts to source evidence",
+  "output": "concept_mappings.json",
+  "description": "Inspectable artifact produced by Map business concepts to source evidence."
+}

@@ -1,0 +1,107 @@
+{
+  "kpi_mappings": [
+    {
+      "kpi_id": "on_time_delivery_rate",
+      "business_name": "On-time delivery rate",
+      "candidate_fact": "fact_on_time_delivery_rate",
+      "candidate_source_entities": [
+        "shipment",
+        "delivery_event",
+        "claim"
+      ],
+      "candidate_source_fields": [],
+      "candidate_expression": null,
+      "mapping_status": "candidate_requires_field_and_formula_validation",
+      "missing_source_entities": [],
+      "business_meaning": "Delivered shipments inside the approved window divided by eligible deliveries",
+      "business_purpose": "Measure customer service"
+    },
+    {
+      "kpi_id": "first_attempt_delivery_rate",
+      "business_name": "First-attempt delivery rate",
+      "candidate_fact": "fact_first_attempt_delivery_rate",
+      "candidate_source_entities": [
+        "shipment",
+        "delivery_event"
+      ],
+      "candidate_source_fields": [],
+      "candidate_expression": null,
+      "mapping_status": "candidate_requires_field_and_formula_validation",
+      "missing_source_entities": [],
+      "business_meaning": "Successful first deliveries divided by attempted deliveries",
+      "business_purpose": "Reduce rework"
+    },
+    {
+      "kpi_id": "cost_per_parcel",
+      "business_name": "Cost per parcel",
+      "candidate_fact": "fact_cost_per_parcel",
+      "candidate_source_entities": [
+        "shipment",
+        "route_cost",
+        "route"
+      ],
+      "candidate_source_fields": [],
+      "candidate_expression": null,
+      "mapping_status": "candidate_requires_field_and_formula_validation",
+      "missing_source_entities": [],
+      "business_meaning": "Operating cost divided by delivered parcels",
+      "business_purpose": "Measure efficiency"
+    },
+    {
+      "kpi_id": "parcels_per_route",
+      "business_name": "Parcels per route",
+      "candidate_fact": "fact_parcels_per_route",
+      "candidate_source_entities": [
+        "shipment",
+        "route_cost",
+        "route"
+      ],
+      "candidate_source_fields": [],
+      "candidate_expression": null,
+      "mapping_status": "candidate_requires_field_and_formula_validation",
+      "missing_source_entities": [],
+      "business_meaning": "Delivered parcels divided by completed routes",
+      "business_purpose": "Understand route utilization"
+    },
+    {
+      "kpi_id": "claim_rate",
+      "business_name": "Claim rate",
+      "candidate_fact": "fact_claim_rate",
+      "candidate_source_entities": [
+        "claim"
+      ],
+      "candidate_source_fields": [],
+      "candidate_expression": null,
+      "mapping_status": "candidate_requires_field_and_formula_validation",
+      "missing_source_entities": [],
+      "business_meaning": "Approved claims divided by delivered shipments",
+      "business_purpose": "Measure loss and damage"
+    },
+    {
+      "kpi_id": "settled_claim_cost",
+      "business_name": "Settled claim cost",
+      "candidate_fact": "fact_settled_claim_cost",
+      "candidate_source_entities": [
+        "claim",
+        "route_cost"
+      ],
+      "candidate_source_fields": [],
+      "candidate_expression": null,
+      "mapping_status": "candidate_requires_field_and_formula_validation",
+      "missing_source_entities": [],
+      "business_meaning": "Approved and settled claim value",
+      "business_purpose": "Understand claim exposure"
+    }
+  ],
+  "candidate_fact_names": [
+    "fact_claim_rate",
+    "fact_cost_per_parcel",
+    "fact_first_attempt_delivery_rate",
+    "fact_on_time_delivery_rate",
+    "fact_parcels_per_route",
+    "fact_settled_claim_cost"
+  ],
+  "dimension_candidates": [],
+  "source_entity_count": 7,
+  "mapping_method": "intent_source_evidence_heuristic_candidate"
+}

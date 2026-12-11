@@ -1,0 +1,6 @@
+{
+  "step": "02_profile_sources",
+  "title": "Profile source catalog",
+  "input": "acme_data.json",
+  "description": "Read source entities, fields, primary keys, foreign keys, grains, event times and declared history. This is metadata profiling, not live database profiling."
+}

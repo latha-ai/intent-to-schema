@@ -1,0 +1,762 @@
+{
+  "document": {
+    "source_file": "intent.md",
+    "customer": "Acme Retail",
+    "parser": "deterministic_rules_v1",
+    "business_profile": "illustrative"
+  },
+  "business_goals": [
+    {
+      "goal": "Grow profitable sales",
+      "why": "Revenue growth that erodes margin is not sustainable",
+      "desired_outcome": "Net sales and gross margin improve together"
+    },
+    {
+      "goal": "Improve product availability",
+      "why": "Customers cannot buy products that are unavailable",
+      "desired_outcome": "Fewer stockouts and fewer lost-sales opportunities"
+    },
+    {
+      "goal": "Optimize inventory",
+      "why": "Excess stock ties up cash; insufficient stock loses sales",
+      "desired_outcome": "Healthy inventory levels with fewer excess and aging units"
+    },
+    {
+      "goal": "Improve supplier performance",
+      "why": "Late or incomplete deliveries disrupt availability",
+      "desired_outcome": "More reliable, timely receipts and fewer supply exceptions"
+    },
+    {
+      "goal": "Improve promotion effectiveness",
+      "why": "Discounts should create worthwhile incremental value",
+      "desired_outcome": "Promotions produce measurable incremental sales and margin"
+    },
+    {
+      "goal": "Improve operational productivity",
+      "why": "Teams spend time finding issues and coordinating actions",
+      "desired_outcome": "Less manual investigation and faster exception resolution"
+    },
+    {
+      "goal": "Improve decision quality",
+      "why": "Recommendations should be useful and operationally feasible",
+      "desired_outcome": "Higher adoption, successful execution, and measurable outcomes"
+    }
+  ],
+  "personas": [
+    {
+      "persona": "Retail operations executive",
+      "responsibility": "Understand overall business health, prioritize issues, and direct resources.",
+      "business_questions": [
+        "Are sales, gross margin, and inventory performance meeting plan?",
+        "Which regions, stores, or categories are driving the largest positive or negative changes?",
+        "Where are stockouts, excess inventory, or supplier problems putting results at risk?",
+        "Are corrective actions improving performance?",
+        "Which issues need escalation or investment?"
+      ]
+    },
+    {
+      "persona": "Inventory manager",
+      "responsibility": "Maintain appropriate inventory and product availability across locations.",
+      "business_questions": [
+        "Which product-store combinations are at risk of stockout?",
+        "Which products have excess, aging, or slow-moving inventory?",
+        "What inventory is available, reserved, in transit, or already on order?",
+        "Can stock be transferred from one location to another?",
+        "What should be replenished, when, and in what quantity?"
+      ]
+    },
+    {
+      "persona": "Procurement manager",
+      "responsibility": "Manage supplier purchasing and delivery performance.",
+      "business_questions": [
+        "Which suppliers or purchase orders are late or at risk?",
+        "Which late orders affect important products or stores?",
+        "Are actual supplier lead times consistent with expected lead times?",
+        "Which orders should be expedited, reallocated, or escalated?",
+        "Are supplier issues recurring?"
+      ]
+    },
+    {
+      "persona": "Category manager",
+      "responsibility": "Improve product-category sales, profitability, assortment, and promotion results.",
+      "business_questions": [
+        "Which products and categories are growing or declining?",
+        "Are discounts generating incremental sales?",
+        "Did a promotion improve gross margin or merely shift sales between periods or products?",
+        "Which products should receive more, less, or different promotional support?",
+        "Are results different across stores or channels?"
+      ]
+    }
+  ],
+  "workflows": [
+    {
+      "workflow": "Monitor sales and business performance",
+      "tasks": [
+        "Select a reporting period and relevant region, store, channel, or category.",
+        "Review net sales, units, gross margin, and margin percentage.",
+        "Compare results with plan, prior period, and prior-year performance where available.",
+        "Identify material changes and drill into contributing products, stores, or channels.",
+        "Record or assign follow-up actions.",
+        "Review whether performance recovers."
+      ]
+    },
+    {
+      "workflow": "Manage inventory and product availability",
+      "tasks": [
+        "Review inventory by product and location.",
+        "Understand on-hand, reserved, available, on-order, and in-transit quantities.",
+        "Compare inventory position with expected demand and replenishment policy.",
+        "Identify stockout risk, excess stock, and aging inventory.",
+        "Investigate the reason for each exception.",
+        "Consider replenishment, transfer, expedite, or hold options.",
+        "Approve or modify the action according to business authority.",
+        "Track execution and measure the effect on availability and inventory."
+      ]
+    },
+    {
+      "workflow": "Purchase and receive products",
+      "tasks": [
+        "Review purchasing requirements and inventory needs.",
+        "Create or review purchase orders.",
+        "Track ordered quantities, promised dates, and receiving locations.",
+        "Monitor shipment and receipt milestones.",
+        "Identify late, short, incomplete, or otherwise problematic orders.",
+        "Determine which affected products and locations face the greatest risk.",
+        "Contact suppliers, expedite, or revise the plan.",
+        "Measure supplier reliability and the impact of delivery problems."
+      ]
+    },
+    {
+      "workflow": "Plan and evaluate promotions",
+      "tasks": [
+        "Select products, categories, locations, channels, and promotion periods.",
+        "Define the promotion mechanic, discount, and applicable conditions.",
+        "Review expected demand, product cost, and inventory availability.",
+        "Execute the promotion.",
+        "Monitor sales, units, discounts, and margin during execution.",
+        "Compare actual performance with an approved baseline or control methodology.",
+        "Evaluate incremental sales and incremental margin.",
+        "Record lessons and use them to improve future promotion decisions."
+      ]
+    },
+    {
+      "workflow": "Review and act on software recommendations",
+      "tasks": [
+        "Receive a recommendation or exception alert.",
+        "Review the affected product, location, supplier, or promotion.",
+        "Understand the evidence, assumptions, and reason for the recommendation.",
+        "Accept, reject, defer, or modify the recommendation.",
+        "Obtain approval when required.",
+        "Execute the action in the appropriate operational system.",
+        "Track whether the action completed or failed.",
+        "Measure the resulting business outcome.",
+        "Provide feedback when the recommendation was incorrect or impractical."
+      ]
+    }
+  ],
+  "business_artifacts": [
+    {
+      "artifact": "Product / SKU",
+      "description": "A product Acme sells or manages",
+      "used_in": "Sales, inventory, purchasing, promotions"
+    },
+    {
+      "artifact": "Product category",
+      "description": "Business grouping of products",
+      "used_in": "Category and executive analysis"
+    },
+    {
+      "artifact": "Store / location",
+      "description": "A store or distribution center",
+      "used_in": "Sales, inventory, transfers, receiving"
+    },
+    {
+      "artifact": "Supplier",
+      "description": "Organization providing products",
+      "used_in": "Procurement and supplier performance"
+    },
+    {
+      "artifact": "Sales transaction / order",
+      "description": "A customer purchase",
+      "used_in": "Sales and margin analysis"
+    },
+    {
+      "artifact": "Sales line",
+      "description": "Product and quantity within a transaction",
+      "used_in": "Product-level sales and returns"
+    },
+    {
+      "artifact": "Inventory position",
+      "description": "Stock position for a product at a location and time",
+      "used_in": "Availability and replenishment"
+    },
+    {
+      "artifact": "Inventory movement",
+      "description": "Receipt, sale, transfer, adjustment, or other stock change",
+      "used_in": "Inventory reconciliation and movement"
+    },
+    {
+      "artifact": "Purchase order",
+      "description": "Request to buy products from a supplier",
+      "used_in": "Procurement and receiving"
+    },
+    {
+      "artifact": "Purchase-order line",
+      "description": "Product and quantity requested on an order",
+      "used_in": "Lead time, receipt, and supplier analysis"
+    },
+    {
+      "artifact": "Goods receipt",
+      "description": "Record of products received",
+      "used_in": "Supplier delivery and inventory"
+    },
+    {
+      "artifact": "Promotion / campaign",
+      "description": "A defined promotional activity",
+      "used_in": "Promotion planning and evaluation"
+    },
+    {
+      "artifact": "Promotion participation",
+      "description": "Products and locations included in a promotion",
+      "used_in": "Promotion performance"
+    },
+    {
+      "artifact": "Demand forecast",
+      "description": "Expected future demand for a product and location",
+      "used_in": "Replenishment and planning"
+    },
+    {
+      "artifact": "Replenishment policy",
+      "description": "Rules for when and how much to reorder",
+      "used_in": "Inventory decisions"
+    },
+    {
+      "artifact": "Transfer request",
+      "description": "Proposed or executed movement between locations",
+      "used_in": "Inventory balancing"
+    },
+    {
+      "artifact": "Recommendation",
+      "description": "Software-generated proposed action",
+      "used_in": "Decision support"
+    },
+    {
+      "artifact": "Approval",
+      "description": "Authorization or rejection of a proposed action",
+      "used_in": "Governance and control"
+    },
+    {
+      "artifact": "Workflow action",
+      "description": "An action initiated by a user or software",
+      "used_in": "Execution monitoring"
+    },
+    {
+      "artifact": "Outcome assessment",
+      "description": "Observed result after an action",
+      "used_in": "Continuous improvement"
+    }
+  ],
+  "candidate_constraints": [
+    {
+      "area": "6.1 Inventory and replenishment rules",
+      "rule": "Available inventory must use an agreed definition of on-hand, reserved, held, and in-transit stock.",
+      "status": "candidate_requires_business_confirmation"
+    },
+    {
+      "area": "6.1 Inventory and replenishment rules",
+      "rule": "Replenishment must consider demand, lead time, safety stock, and order constraints when those inputs exist.",
+      "status": "candidate_requires_business_confirmation"
+    },
+    {
+      "area": "6.1 Inventory and replenishment rules",
+      "rule": "Orders must respect supplier minimum-order quantities and pack sizes, if applicable.",
+      "status": "candidate_requires_business_confirmation"
+    },
+    {
+      "area": "6.1 Inventory and replenishment rules",
+      "rule": "Store or distribution-center capacity may limit replenishment.",
+      "status": "candidate_requires_business_confirmation"
+    },
+    {
+      "area": "6.1 Inventory and replenishment rules",
+      "rule": "Products that are discontinued, blocked, or otherwise ineligible must not be recommended for replenishment.",
+      "status": "candidate_requires_business_confirmation"
+    },
+    {
+      "area": "6.1 Inventory and replenishment rules",
+      "rule": "A transfer must not reduce the source location below its required inventory protection level.",
+      "status": "candidate_requires_business_confirmation"
+    },
+    {
+      "area": "6.1 Inventory and replenishment rules",
+      "rule": "Inventory recommendations must identify stale or missing inventory and demand inputs.",
+      "status": "candidate_requires_business_confirmation"
+    },
+    {
+      "area": "6.2 Procurement rules",
+      "rule": "Purchase orders must follow supplier, purchasing, and approval policies.",
+      "status": "candidate_requires_business_confirmation"
+    },
+    {
+      "area": "6.2 Procurement rules",
+      "rule": "Supplier lead time must distinguish expected, promised, and actual delivery.",
+      "status": "candidate_requires_business_confirmation"
+    },
+    {
+      "area": "6.2 Procurement rules",
+      "rule": "Partial receipts must be represented accurately.",
+      "status": "candidate_requires_business_confirmation"
+    },
+    {
+      "area": "6.2 Procurement rules",
+      "rule": "Expediting may involve additional cost and requires an authorized decision.",
+      "status": "candidate_requires_business_confirmation"
+    },
+    {
+      "area": "6.2 Procurement rules",
+      "rule": "A purchase order should not be treated as fully received merely because one line or partial quantity has arrived.",
+      "status": "candidate_requires_business_confirmation"
+    },
+    {
+      "area": "6.3 Promotion rules",
+      "rule": "Promotions must respect their approved start/end dates, eligible products, locations, and channels.",
+      "status": "candidate_requires_business_confirmation"
+    },
+    {
+      "area": "6.3 Promotion rules",
+      "rule": "Discount levels and promotional costs must be visible.",
+      "status": "candidate_requires_business_confirmation"
+    },
+    {
+      "area": "6.3 Promotion rules",
+      "rule": "Promotion evaluation must use a documented baseline method.",
+      "status": "candidate_requires_business_confirmation"
+    },
+    {
+      "area": "6.3 Promotion rules",
+      "rule": "Incremental sales and margin must not be presented as causal impact unless the methodology supports that conclusion.",
+      "status": "candidate_requires_business_confirmation"
+    },
+    {
+      "area": "6.3 Promotion rules",
+      "rule": "Inventory availability and supply constraints should be considered when evaluating promotion results.",
+      "status": "candidate_requires_business_confirmation"
+    },
+    {
+      "area": "6.3 Promotion rules",
+      "rule": "Returns, cancellations, and overlapping promotions must be handled consistently.",
+      "status": "candidate_requires_business_confirmation"
+    },
+    {
+      "area": "6.4 Financial and measurement rules",
+      "rule": "Currency and unit-of-measure conversions must be consistent.",
+      "status": "candidate_requires_business_confirmation"
+    },
+    {
+      "area": "6.4 Financial and measurement rules",
+      "rule": "Net sales must define the treatment of discounts, returns, taxes, shipping, and cancellations.",
+      "status": "candidate_requires_business_confirmation"
+    },
+    {
+      "area": "6.4 Financial and measurement rules",
+      "rule": "Gross margin must use an approved cost definition.",
+      "status": "candidate_requires_business_confirmation"
+    },
+    {
+      "area": "6.4 Financial and measurement rules",
+      "rule": "Percentage KPIs must define denominator and zero-denominator behavior.",
+      "status": "candidate_requires_business_confirmation"
+    },
+    {
+      "area": "6.4 Financial and measurement rules",
+      "rule": "Comparisons must use equivalent date windows and consistent filters.",
+      "status": "candidate_requires_business_confirmation"
+    },
+    {
+      "area": "6.4 Financial and measurement rules",
+      "rule": "Targets, thresholds, and tolerance bands must be business-approved and versioned.",
+      "status": "candidate_requires_business_confirmation"
+    },
+    {
+      "area": "6.5 Workflow and governance rules",
+      "rule": "Recommendations must identify their owner and current status.",
+      "status": "candidate_requires_business_confirmation"
+    },
+    {
+      "area": "6.5 Workflow and governance rules",
+      "rule": "Actions above configured authority or financial thresholds require approval.",
+      "status": "candidate_requires_business_confirmation"
+    },
+    {
+      "area": "6.5 Workflow and governance rules",
+      "rule": "Rejected, deferred, and modified recommendations should capture a reason where required.",
+      "status": "candidate_requires_business_confirmation"
+    },
+    {
+      "area": "6.5 Workflow and governance rules",
+      "rule": "Executed actions must retain an audit trail.",
+      "status": "candidate_requires_business_confirmation"
+    },
+    {
+      "area": "6.5 Workflow and governance rules",
+      "rule": "Users must only see information and perform actions permitted by their role.",
+      "status": "candidate_requires_business_confirmation"
+    },
+    {
+      "area": "6.5 Workflow and governance rules",
+      "rule": "A failed action must not be counted as a completed action.",
+      "status": "candidate_requires_business_confirmation"
+    },
+    {
+      "area": "6.5 Workflow and governance rules",
+      "rule": "Software must distinguish a recommendation being displayed from one being accepted, executed, or successful.",
+      "status": "candidate_requires_business_confirmation"
+    }
+  ],
+  "kpis": [
+    {
+      "name": "Net sales",
+      "business_meaning": "Sales after agreed discounts and returns",
+      "business_purpose": "Understand revenue performance",
+      "kpi_id": "net_sales"
+    },
+    {
+      "name": "Units sold",
+      "business_meaning": "Quantity sold",
+      "business_purpose": "Understand product demand",
+      "kpi_id": "units_sold"
+    },
+    {
+      "name": "Gross margin",
+      "business_meaning": "Net sales less cost of goods sold",
+      "business_purpose": "Measure product profitability",
+      "kpi_id": "gross_margin"
+    },
+    {
+      "name": "Gross margin %",
+      "business_meaning": "Gross margin as a share of net sales",
+      "business_purpose": "Compare profitability across products and categories",
+      "kpi_id": "gross_margin"
+    },
+    {
+      "name": "Average selling price",
+      "business_meaning": "Net sales divided by units sold, under an agreed policy",
+      "business_purpose": "Monitor price and mix changes",
+      "kpi_id": "average_selling_price"
+    },
+    {
+      "name": "Sales versus plan",
+      "business_meaning": "Actual net sales compared with approved plan",
+      "business_purpose": "Identify performance gaps",
+      "kpi_id": "sales_versus_plan"
+    },
+    {
+      "name": "On-hand inventory",
+      "business_meaning": "Recorded physical stock at a point in time",
+      "business_purpose": "Understand stock position",
+      "kpi_id": "on_hand_inventory"
+    },
+    {
+      "name": "Available inventory",
+      "business_meaning": "Stock available under the agreed availability policy",
+      "business_purpose": "Support fulfillment and replenishment",
+      "kpi_id": "available_inventory"
+    },
+    {
+      "name": "Days of supply",
+      "business_meaning": "Available inventory relative to expected daily demand",
+      "business_purpose": "Identify shortage and excess risk",
+      "kpi_id": "days_of_supply"
+    },
+    {
+      "name": "Stockout rate",
+      "business_meaning": "Eligible product-location periods with stockout divided by eligible periods",
+      "business_purpose": "Monitor availability",
+      "kpi_id": "stockout_rate"
+    },
+    {
+      "name": "Excess inventory",
+      "business_meaning": "Inventory above an approved policy or demand threshold",
+      "business_purpose": "Reduce overstock",
+      "kpi_id": "excess_inventory"
+    },
+    {
+      "name": "Aging inventory",
+      "business_meaning": "Inventory grouped by time since receipt or another approved age basis",
+      "business_purpose": "Identify slow-moving stock",
+      "kpi_id": "aging_inventory"
+    },
+    {
+      "name": "Inventory turnover",
+      "business_meaning": "Cost of goods sold relative to average inventory under an agreed period",
+      "business_purpose": "Measure inventory productivity",
+      "kpi_id": "inventory_turnover"
+    },
+    {
+      "name": "Supplier on-time rate",
+      "business_meaning": "Due orders or lines received on time under an approved definition",
+      "business_purpose": "Measure reliability",
+      "kpi_id": "supplier_on_time_rate"
+    },
+    {
+      "name": "Average lead time",
+      "business_meaning": "Time between defined order and receipt milestones",
+      "business_purpose": "Improve planning",
+      "kpi_id": "average_lead_time"
+    },
+    {
+      "name": "Lead-time variance",
+      "business_meaning": "Difference between expected/promised and actual lead time",
+      "business_purpose": "Detect supplier instability",
+      "kpi_id": "lead_time_variance"
+    },
+    {
+      "name": "Fill rate",
+      "business_meaning": "Received quantity relative to ordered quantity",
+      "business_purpose": "Measure fulfillment completeness",
+      "kpi_id": "fill_rate"
+    },
+    {
+      "name": "Late purchase orders",
+      "business_meaning": "Orders or lines past their expected receipt date",
+      "business_purpose": "Prioritize follow-up",
+      "kpi_id": "late_purchase_orders"
+    },
+    {
+      "name": "Promotion sales",
+      "business_meaning": "Sales attributed to promotion scope under an agreed attribution rule",
+      "business_purpose": "Monitor activity",
+      "kpi_id": "promotion_sales"
+    },
+    {
+      "name": "Promotion lift %",
+      "business_meaning": "Actual sales compared with an approved baseline",
+      "business_purpose": "Evaluate incremental demand",
+      "kpi_id": "promotion_lift"
+    },
+    {
+      "name": "Incremental units",
+      "business_meaning": "Actual units less baseline units",
+      "business_purpose": "Quantify additional volume",
+      "kpi_id": "incremental_units"
+    },
+    {
+      "name": "Incremental margin",
+      "business_meaning": "Incremental revenue less relevant incremental costs",
+      "business_purpose": "Determine economic value",
+      "kpi_id": "incremental_margin"
+    },
+    {
+      "name": "Discount rate",
+      "business_meaning": "Discount amount relative to an agreed sales base",
+      "business_purpose": "Monitor promotional investment",
+      "kpi_id": "discount_rate"
+    },
+    {
+      "name": "Promotion ROI",
+      "business_meaning": "Incremental benefit relative to promotion cost under an approved formula",
+      "business_purpose": "Compare promotional effectiveness",
+      "kpi_id": "promotion_roi"
+    },
+    {
+      "name": "Recommendations presented",
+      "business_meaning": "Recommendations actually shown to users",
+      "business_purpose": "Understand software usage",
+      "kpi_id": "recommendations_presented"
+    },
+    {
+      "name": "Recommendation acceptance rate",
+      "business_meaning": "Accepted recommendations divided by eligible recommendations presented",
+      "business_purpose": "Assess recommendation usefulness",
+      "kpi_id": "recommendation_acceptance_rate"
+    },
+    {
+      "name": "Recommendation rejection rate",
+      "business_meaning": "Rejected recommendations divided by eligible recommendations presented",
+      "business_purpose": "Identify potential quality or policy problems",
+      "kpi_id": "recommendation_rejection_rate"
+    },
+    {
+      "name": "Action completion rate",
+      "business_meaning": "Successfully completed actions divided by accepted actions eligible for execution",
+      "business_purpose": "Measure execution reliability",
+      "kpi_id": "action_completion_rate"
+    },
+    {
+      "name": "Time to resolve exception",
+      "business_meaning": "Elapsed time from exception identification to resolution",
+      "business_purpose": "Improve operational responsiveness",
+      "kpi_id": "time_to_resolve_exception"
+    },
+    {
+      "name": "Outcome attainment rate",
+      "business_meaning": "Actions that meet their defined outcome criteria divided by actions with measurable outcomes",
+      "business_purpose": "Measure business effectiveness",
+      "kpi_id": "outcome_attainment_rate"
+    },
+    {
+      "name": "Estimated versus realized impact",
+      "business_meaning": "Difference between predicted and observed action impact",
+      "business_purpose": "Improve recommendation quality",
+      "kpi_id": "estimated_versus_realized_impact"
+    }
+  ],
+  "dashboard_needs": [
+    {
+      "section": "9. Dashboard experience expected by business users",
+      "user_needs": []
+    },
+    {
+      "section": "9.1 Executive overview",
+      "user_needs": [
+        "Sales and gross margin versus plan.",
+        "Availability and inventory health.",
+        "Supplier performance.",
+        "Promotion effectiveness.",
+        "Largest exceptions and their business impact.",
+        "Actions in progress and outcomes achieved."
+      ]
+    },
+    {
+      "section": "9.2 Inventory and availability",
+      "user_needs": [
+        "Product and store inventory position.",
+        "Stockout risk and excess inventory.",
+        "Demand and days-of-supply context.",
+        "Replenishment and transfer recommendations.",
+        "Action approval and execution status."
+      ]
+    },
+    {
+      "section": "9.3 Supplier and procurement",
+      "user_needs": [
+        "Supplier scorecards.",
+        "Open and late purchase orders.",
+        "Ordered versus received quantities.",
+        "Promised versus actual delivery.",
+        "Products and stores affected by supplier exceptions.",
+        "Escalation and follow-up status."
+      ]
+    },
+    {
+      "section": "9.4 Promotion and category",
+      "user_needs": [
+        "Sales, units, and margin by category and product.",
+        "Promotion calendar and performance.",
+        "Actual versus baseline results.",
+        "Incremental sales and margin where measurable.",
+        "Product, store, and channel comparisons.",
+        "Opportunities to improve future promotions."
+      ]
+    },
+    {
+      "section": "9.5 Recommendation and action effectiveness",
+      "user_needs": [
+        "Recommendations generated and presented.",
+        "Acceptance, rejection, and deferral.",
+        "Reasons for rejection or modification.",
+        "Approval and execution status.",
+        "Exceptions resolved.",
+        "Expected versus realized business impact."
+      ]
+    },
+    {
+      "section": "9.6 Common dashboard behaviors",
+      "user_needs": [
+        "Filter by date, region, store, channel, category, product, and supplier.",
+        "Compare current and historical periods.",
+        "Drill from an aggregate KPI to its contributing business records.",
+        "See KPI definitions, units, targets, and calculation caveats.",
+        "Identify stale, missing, or incomplete data.",
+        "Export or share permitted results.",
+        "Navigate from an exception to its recommendation and action history."
+      ]
+    }
+  ],
+  "unresolved_business_questions": [
+    {
+      "area": "Sales",
+      "question": "How are returns, cancellations, taxes, and shipping treated in net sales?",
+      "status": "requires_business_decision"
+    },
+    {
+      "area": "Margin",
+      "question": "Which cost definition is used for gross margin?",
+      "status": "requires_business_decision"
+    },
+    {
+      "area": "Inventory",
+      "question": "What exactly counts as available inventory?",
+      "status": "requires_business_decision"
+    },
+    {
+      "area": "Stockout",
+      "question": "Is stockout measured by a daily snapshot, intraday availability, or another measure?",
+      "status": "requires_business_decision"
+    },
+    {
+      "area": "Demand",
+      "question": "Which forecast is authoritative, and at what product/location/time grain?",
+      "status": "requires_business_decision"
+    },
+    {
+      "area": "Replenishment",
+      "question": "What are the safety-stock, reorder, pack-size, and minimum-order policies?",
+      "status": "requires_business_decision"
+    },
+    {
+      "area": "Transfers",
+      "question": "Which locations can transfer to each other, and what are the cost and service constraints?",
+      "status": "requires_business_decision"
+    },
+    {
+      "area": "Supplier",
+      "question": "Is on-time performance measured per order, per line, or quantity-weighted receipt?",
+      "status": "requires_business_decision"
+    },
+    {
+      "area": "Promotions",
+      "question": "Which baseline methodology is approved?",
+      "status": "requires_business_decision"
+    },
+    {
+      "area": "Promotion ROI",
+      "question": "Which costs and benefits are included?",
+      "status": "requires_business_decision"
+    },
+    {
+      "area": "Targets",
+      "question": "Who owns and approves targets and thresholds?",
+      "status": "requires_business_decision"
+    },
+    {
+      "area": "Recommendations",
+      "question": "Which actions require approval, and who can approve them?",
+      "status": "requires_business_decision"
+    },
+    {
+      "area": "Outcomes",
+      "question": "How long after an action should its impact be evaluated?",
+      "status": "requires_business_decision"
+    },
+    {
+      "area": "Access",
+      "question": "Which users can view, approve, execute, or change each business object?",
+      "status": "requires_business_decision"
+    }
+  ],
+  "extraction_stats": {
+    "goals": 7,
+    "personas": 4,
+    "workflows": 5,
+    "artifacts": 20,
+    "constraints": 31,
+    "kpis": 31,
+    "unresolved_questions": 14
+  },
+  "limitations": [
+    "Markdown extraction is structural and rule-based; it does not infer missing policy decisions.",
+    "KPI formula, owner, target, denominator policy, and source lineage require explicit validation.",
+    "Extracted artifacts and terms are business concepts, not confirmed physical source tables."
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "step": "06_generate_dashboard_contract",
+  "title": "Generate dashboard contract",
+  "input": "business_requirements.json + star_schema.json",
+  "description": "Translate business personas and KPIs into dashboard pages, visuals, filters, and drill paths."
+}

@@ -1,0 +1,105 @@
+{
+  "dashboard_name": "Northstar Parcel Operations",
+  "primary_user_goal": "Understand performance, identify exceptions, and take or approve the next best operational action.",
+  "pages": [
+    {
+      "page_id": "operations_executive_overview",
+      "title": "Operations executive",
+      "audience": [
+        "Operations executive"
+      ],
+      "business_questions": [
+        "Are delivery, cost, and claim targets being met?",
+        "Which depots and routes need intervention?"
+      ],
+      "kpis": [
+        "on_time_delivery_rate",
+        "first_attempt_delivery_rate",
+        "cost_per_parcel",
+        "parcels_per_route",
+        "claim_rate",
+        "settled_claim_cost"
+      ],
+      "visuals": [
+        "KPI cards",
+        "trend analysis",
+        "exception list",
+        "drill-through detail"
+      ],
+      "intent_section": null,
+      "business_needs_extracted_from_intent": []
+    },
+    {
+      "page_id": "route_manager_overview",
+      "title": "Route manager",
+      "audience": [
+        "Route manager"
+      ],
+      "business_questions": [
+        "Which routes are at risk today?",
+        "Which stops were missed or delayed?"
+      ],
+      "kpis": [
+        "on_time_delivery_rate",
+        "first_attempt_delivery_rate",
+        "cost_per_parcel",
+        "parcels_per_route",
+        "claim_rate",
+        "settled_claim_cost"
+      ],
+      "visuals": [
+        "KPI cards",
+        "trend analysis",
+        "exception list",
+        "drill-through detail"
+      ],
+      "intent_section": null,
+      "business_needs_extracted_from_intent": []
+    },
+    {
+      "page_id": "claims_manager_overview",
+      "title": "Claims manager",
+      "audience": [
+        "Claims manager"
+      ],
+      "business_questions": [
+        "Which depots have the highest claim rate?",
+        "Are claims increasing for specific carriers or routes?"
+      ],
+      "kpis": [
+        "on_time_delivery_rate",
+        "first_attempt_delivery_rate",
+        "cost_per_parcel",
+        "parcels_per_route",
+        "claim_rate",
+        "settled_claim_cost"
+      ],
+      "visuals": [
+        "KPI cards",
+        "trend analysis",
+        "exception list",
+        "drill-through detail"
+      ],
+      "intent_section": null,
+      "business_needs_extracted_from_intent": []
+    }
+  ],
+  "global_filters": [
+    "date_range",
+    "region",
+    "business_unit",
+    "category",
+    "source"
+  ],
+  "common_dashboard_behaviors_extracted_from_intent": [
+    "Filter by date, depot, route, carrier, and service type.",
+    "Drill from a KPI to route, shipment, or claim detail.",
+    "Preserve source lineage and access controls."
+  ],
+  "dashboard_contract_rules": [
+    "Every displayed KPI links to a governed definition and source lineage.",
+    "Uncomputable KPIs display a gap or unavailable state, never a fabricated value.",
+    "Drill-through must preserve row-level access controls.",
+    "Cross-fact visuals must aggregate each fact to a compatible grain before combination."
+  ]
+}

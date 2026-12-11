@@ -1,0 +1,4 @@
+[2026-12-11T04:22:07+00:00] START 01_parse_intent - Parse business intent
+[2026-12-11T04:22:07+00:00] INPUT {'intent_file': '/Users/ssamala/LSWork/intent-to-schema/data_lakehouse/northstar/intent.md'}
+[2026-12-11T04:22:07+00:00] OUTPUT artifact keys=['document', 'business_goals', 'personas', 'workflows', 'business_artifacts', 'candidate_constraints', 'kpis', 'dashboard_needs', 'unresolved_business_questions', 'extraction_stats', 'limitations']
+[2026-12-11T04:22:07+00:00] COMPLETE elapsed_ms=0

@@ -1,0 +1,8 @@
+{
+  "step": "01_parse_intent",
+  "title": "Parse business intent",
+  "input_description": "intent.md -> business_requirements.json; review parsed goals, KPIs, users, and unresolved questions.",
+  "inputs": {
+    "intent_file": "/Users/ssamala/LSWork/intent-to-schema/data_lakehouse/northstar/intent.md"
+  }
+}

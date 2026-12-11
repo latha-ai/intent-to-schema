@@ -1,0 +1,61 @@
+erDiagram
+    dim_date {
+        string date_key PK
+        string calendar_date
+        string day
+        string week
+        string month
+        string quarter
+        string year
+    }
+    dim_route {
+        string route_key PK
+        string route_id
+        string route_name
+        string depot_id
+        string planned_stop_count
+        string completed_flag
+    }
+    dim_depot {
+        string depot_key PK
+        string depot_id
+        string depot_name
+        string region
+        string country
+    }
+    dim_carrier {
+        string carrier_key PK
+        string carrier_id
+        string carrier_name
+        string carrier_status
+    }
+    fact_claim_rate {
+        bigint record_key PK
+        decimal mapped_measure_requires_validation
+    }
+    fact_cost_per_parcel {
+        bigint record_key PK
+        decimal mapped_measure_requires_validation
+    }
+    fact_first_attempt_delivery_rate {
+        bigint record_key PK
+        decimal mapped_measure_requires_validation
+    }
+    fact_on_time_delivery_rate {
+        bigint record_key PK
+        decimal mapped_measure_requires_validation
+    }
+    fact_parcels_per_route {
+        bigint record_key PK
+        decimal mapped_measure_requires_validation
+    }
+    fact_settled_claim_cost {
+        bigint record_key PK
+        decimal mapped_measure_requires_validation
+    }
+    dim_date ||--o{ fact_claim_rate : "contributes to"
+    dim_date ||--o{ fact_cost_per_parcel : "contributes to"
+    dim_date ||--o{ fact_first_attempt_delivery_rate : "contributes to"
+    dim_date ||--o{ fact_on_time_delivery_rate : "contributes to"
+    dim_date ||--o{ fact_parcels_per_route : "contributes to"
+    dim_date ||--o{ fact_settled_claim_cost : "contributes to"

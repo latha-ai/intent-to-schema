@@ -1,0 +1,236 @@
+{
+  "document": {
+    "source_file": "intent.md",
+    "customer": "Acme Retail",
+    "parser": "deterministic_rules_v1",
+    "business_profile": "illustrative"
+  },
+  "business_goals": [
+    {
+      "goal": "Improve on-time delivery",
+      "why": "Late parcels reduce customer trust",
+      "desired_outcome": "On-time delivery exceeds the approved target"
+    },
+    {
+      "goal": "Reduce delivery cost",
+      "why": "Fuel and labor are major operating costs",
+      "desired_outcome": "Cost per parcel decreases without reducing quality"
+    },
+    {
+      "goal": "Improve first-attempt success",
+      "why": "Failed delivery attempts consume capacity",
+      "desired_outcome": "First-attempt delivery rate improves"
+    },
+    {
+      "goal": "Reduce claim exposure",
+      "why": "Damage and loss create refunds and support cost",
+      "desired_outcome": "Claims and claim cost decline"
+    }
+  ],
+  "personas": [
+    {
+      "persona": "Operations executive",
+      "responsibility": "Monitor network performance and direct corrective investment.",
+      "business_questions": [
+        "Are delivery, cost, and claim targets being met?",
+        "Which depots and routes need intervention?"
+      ]
+    },
+    {
+      "persona": "Route manager",
+      "responsibility": "Improve route completion and on-time performance.",
+      "business_questions": [
+        "Which routes are at risk today?",
+        "Which stops were missed or delayed?"
+      ]
+    },
+    {
+      "persona": "Claims manager",
+      "responsibility": "Reduce loss and damage and improve claims resolution.",
+      "business_questions": [
+        "Which depots have the highest claim rate?",
+        "Are claims increasing for specific carriers or routes?"
+      ]
+    }
+  ],
+  "workflows": [
+    {
+      "workflow": "Monitor daily delivery performance",
+      "tasks": [
+        "Select a reporting date and depot.",
+        "Review planned and completed parcel volumes.",
+        "Identify missed or late deliveries.",
+        "Assign route follow-up."
+      ]
+    },
+    {
+      "workflow": "Investigate claims",
+      "tasks": [
+        "Review claim volume and approved claim value.",
+        "Identify affected routes and service types.",
+        "Assign corrective action."
+      ]
+    }
+  ],
+  "business_artifacts": [
+    {
+      "artifact": "Shipment",
+      "description": "A parcel movement from origin to destination",
+      "used_in": "Delivery performance"
+    },
+    {
+      "artifact": "Route",
+      "description": "Planned collection and delivery stops",
+      "used_in": "Route operations"
+    },
+    {
+      "artifact": "Depot",
+      "description": "A regional operating facility",
+      "used_in": "Network performance"
+    },
+    {
+      "artifact": "Carrier",
+      "description": "Organization completing the transport",
+      "used_in": "Carrier performance"
+    },
+    {
+      "artifact": "Delivery event",
+      "description": "A scan or delivery outcome",
+      "used_in": "On-time analysis"
+    },
+    {
+      "artifact": "Claim",
+      "description": "Loss or damage reported by a customer",
+      "used_in": "Claim resolution"
+    }
+  ],
+  "candidate_constraints": [
+    {
+      "area": "6.1 Delivery rules",
+      "rule": "On-time delivery must use the customer-approved delivery window.",
+      "status": "candidate_requires_business_confirmation"
+    },
+    {
+      "area": "6.1 Delivery rules",
+      "rule": "Failed delivery attempts must remain visible in parcel history.",
+      "status": "candidate_requires_business_confirmation"
+    },
+    {
+      "area": "6.2 Financial rules",
+      "rule": "Claim cost must use the approved settled-cost definition.",
+      "status": "candidate_requires_business_confirmation"
+    },
+    {
+      "area": "6.2 Financial rules",
+      "rule": "Fuel and labor costs must be normalized before depot comparisons.",
+      "status": "candidate_requires_business_confirmation"
+    }
+  ],
+  "kpis": [
+    {
+      "name": "On-time delivery rate",
+      "business_meaning": "Delivered shipments inside the approved window divided by eligible deliveries",
+      "business_purpose": "Measure customer service",
+      "kpi_id": "on_time_delivery_rate"
+    },
+    {
+      "name": "First-attempt delivery rate",
+      "business_meaning": "Successful first deliveries divided by attempted deliveries",
+      "business_purpose": "Reduce rework",
+      "kpi_id": "first_attempt_delivery_rate"
+    },
+    {
+      "name": "Cost per parcel",
+      "business_meaning": "Operating cost divided by delivered parcels",
+      "business_purpose": "Measure efficiency",
+      "kpi_id": "cost_per_parcel"
+    },
+    {
+      "name": "Parcels per route",
+      "business_meaning": "Delivered parcels divided by completed routes",
+      "business_purpose": "Understand route utilization",
+      "kpi_id": "parcels_per_route"
+    },
+    {
+      "name": "Claim rate",
+      "business_meaning": "Approved claims divided by delivered shipments",
+      "business_purpose": "Measure loss and damage",
+      "kpi_id": "claim_rate"
+    },
+    {
+      "name": "Settled claim cost",
+      "business_meaning": "Approved and settled claim value",
+      "business_purpose": "Understand claim exposure",
+      "kpi_id": "settled_claim_cost"
+    }
+  ],
+  "dashboard_needs": [
+    {
+      "section": "9. Dashboard experience expected by business users",
+      "user_needs": []
+    },
+    {
+      "section": "9.1 Operations overview",
+      "user_needs": [
+        "Delivery performance by depot.",
+        "Cost and claim trends.",
+        "Highest-risk routes."
+      ]
+    },
+    {
+      "section": "9.2 Route performance",
+      "user_needs": [
+        "Planned versus completed stops.",
+        "On-time delivery risk.",
+        "Missed and late parcel counts."
+      ]
+    },
+    {
+      "section": "9.3 Claims overview",
+      "user_needs": [
+        "Claim rate by depot and carrier.",
+        "Settled claim cost.",
+        "Open claims."
+      ]
+    },
+    {
+      "section": "9.6 Common dashboard behaviors",
+      "user_needs": [
+        "Filter by date, depot, route, carrier, and service type.",
+        "Drill from a KPI to route, shipment, or claim detail.",
+        "Preserve source lineage and access controls."
+      ]
+    }
+  ],
+  "unresolved_business_questions": [
+    {
+      "area": "Delivery",
+      "question": "Which delivery window is authoritative for on-time measurement?",
+      "status": "requires_business_decision"
+    },
+    {
+      "area": "Costs",
+      "question": "Which labor and fuel costs are included in cost per parcel?",
+      "status": "requires_business_decision"
+    },
+    {
+      "area": "Claims",
+      "question": "When is a claim eligible for the claim-rate denominator?",
+      "status": "requires_business_decision"
+    }
+  ],
+  "extraction_stats": {
+    "goals": 4,
+    "personas": 3,
+    "workflows": 2,
+    "artifacts": 6,
+    "constraints": 4,
+    "kpis": 6,
+    "unresolved_questions": 3
+  },
+  "limitations": [
+    "Markdown extraction is structural and rule-based; it does not infer missing policy decisions.",
+    "KPI formula, owner, target, denominator policy, and source lineage require explicit validation.",
+    "Extracted artifacts and terms are business concepts, not confirmed physical source tables."
+  ]
+}

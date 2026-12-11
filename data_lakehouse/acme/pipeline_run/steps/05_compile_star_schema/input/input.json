@@ -1,0 +1,9 @@
+{
+  "step": "05_compile_star_schema",
+  "title": "Compile candidate dimensional model",
+  "input_description": "mappings + validation -> star_schema.json and DDL; review facts, dimensions, measures, additivity, and source lineage.",
+  "inputs": {
+    "concept_mappings": "step_03/output/concept_mappings.json",
+    "validation_report": "step_04/output/validation_report.json"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "step": "03_map_business_concepts",
+  "title": "Map business concepts to source evidence",
+  "input": "business_requirements.json + source_profile.json",
+  "description": "Match KPI concepts to candidate source entities/fields and candidate facts using transparent rules. Keep confidence and unresolved status visible."
+}

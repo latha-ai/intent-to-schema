@@ -1,0 +1,26 @@
+{
+  "business": "Acme Retail",
+  "status": "needs_business_and_data_validation",
+  "intent_stats": {
+    "goals": 7,
+    "personas": 4,
+    "workflows": 5,
+    "artifacts": 20,
+    "constraints": 31,
+    "kpis": 31,
+    "unresolved_questions": 14
+  },
+  "source_entities": 21,
+  "facts": 26,
+  "dimensions": 7,
+  "kpi_mappings": 31,
+  "quality_checks": {
+    "intent_parsed": true,
+    "kpis_extracted": 31,
+    "all_fact_grains_declared": true,
+    "all_kpis_have_mapping_record": true,
+    "unresolved_kpis_visible": true,
+    "source_relationships_checked": true
+  },
+  "artifacts": "data_lakehouse/<name>/pipeline_run/steps/<ordered-step>/output/"
+}

@@ -1,0 +1,9 @@
+{
+  "step": "02_profile_sources",
+  "title": "Profile source catalog",
+  "input_description": "data.json -> source_profile.json; review source entities, keys, grains, fields, relationships, and gaps.",
+  "inputs": {
+    "source_schema_file": "/Users/ssamala/LSWork/intent-to-schema/data_lakehouse/northstar/data.json",
+    "source_entity_count": 7
+  }
+}

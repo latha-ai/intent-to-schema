@@ -1,0 +1,4 @@
+[2026-12-11T04:22:01+00:00] START 06_generate_dashboard_contract - Generate dashboard data contract
+[2026-12-11T04:22:01+00:00] INPUT {'business_requirements': 'step_01/output/business_requirements.json', 'star_schema': 'step_05/output/star_schema.json'}
+[2026-12-11T04:22:01+00:00] OUTPUT artifact keys=['dashboard_name', 'primary_user_goal', 'pages', 'global_filters', 'common_dashboard_behaviors_extracted_from_intent', 'dashboard_contract_rules']
+[2026-12-11T04:22:01+00:00] COMPLETE elapsed_ms=0

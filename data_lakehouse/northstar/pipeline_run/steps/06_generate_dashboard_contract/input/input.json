@@ -1,0 +1,9 @@
+{
+  "step": "06_generate_dashboard_contract",
+  "title": "Generate dashboard data contract",
+  "input_description": "intent requirements + star schema -> dashboard_contract.json; review personas, pages, filters, KPI bindings, and drill-through behavior.",
+  "inputs": {
+    "business_requirements": "step_01/output/business_requirements.json",
+    "star_schema": "step_05/output/star_schema.json"
+  }
+}

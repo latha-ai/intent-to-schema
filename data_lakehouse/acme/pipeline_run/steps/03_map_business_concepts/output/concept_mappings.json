@@ -1,0 +1,493 @@
+{
+  "kpi_mappings": [
+    {
+      "kpi_id": "net_sales",
+      "business_name": "Net sales",
+      "candidate_fact": "fact_net_sales",
+      "candidate_source_entities": [
+        "sales_order_line",
+        "sales_order"
+      ],
+      "candidate_source_fields": [],
+      "candidate_expression": null,
+      "mapping_status": "candidate_requires_field_and_formula_validation",
+      "missing_source_entities": [],
+      "business_meaning": "Sales after agreed discounts and returns",
+      "business_purpose": "Understand revenue performance"
+    },
+    {
+      "kpi_id": "units_sold",
+      "business_name": "Units sold",
+      "candidate_fact": null,
+      "candidate_source_entities": [],
+      "candidate_source_fields": [],
+      "candidate_expression": null,
+      "mapping_status": "unmapped_requires_analyst_review",
+      "missing_source_entities": [],
+      "business_meaning": "Quantity sold",
+      "business_purpose": "Understand product demand"
+    },
+    {
+      "kpi_id": "gross_margin",
+      "business_name": "Gross margin",
+      "candidate_fact": "fact_gross_margin",
+      "candidate_source_entities": [
+        "sales_order_line"
+      ],
+      "candidate_source_fields": [],
+      "candidate_expression": null,
+      "mapping_status": "candidate_requires_field_and_formula_validation",
+      "missing_source_entities": [],
+      "business_meaning": "Net sales less cost of goods sold",
+      "business_purpose": "Measure product profitability"
+    },
+    {
+      "kpi_id": "gross_margin",
+      "business_name": "Gross margin %",
+      "candidate_fact": "fact_gross_margin",
+      "candidate_source_entities": [
+        "sales_order_line"
+      ],
+      "candidate_source_fields": [],
+      "candidate_expression": null,
+      "mapping_status": "candidate_requires_field_and_formula_validation",
+      "missing_source_entities": [],
+      "business_meaning": "Gross margin as a share of net sales",
+      "business_purpose": "Compare profitability across products and categories"
+    },
+    {
+      "kpi_id": "average_selling_price",
+      "business_name": "Average selling price",
+      "candidate_fact": "fact_average_selling_price",
+      "candidate_source_entities": [
+        "sales_order_line"
+      ],
+      "candidate_source_fields": [],
+      "candidate_expression": null,
+      "mapping_status": "candidate_requires_field_and_formula_validation",
+      "missing_source_entities": [],
+      "business_meaning": "Net sales divided by units sold, under an agreed policy",
+      "business_purpose": "Monitor price and mix changes"
+    },
+    {
+      "kpi_id": "sales_versus_plan",
+      "business_name": "Sales versus plan",
+      "candidate_fact": "fact_sales_versus_plan",
+      "candidate_source_entities": [
+        "sales_order_line",
+        "sales_order"
+      ],
+      "candidate_source_fields": [],
+      "candidate_expression": null,
+      "mapping_status": "candidate_requires_field_and_formula_validation",
+      "missing_source_entities": [],
+      "business_meaning": "Actual net sales compared with approved plan",
+      "business_purpose": "Identify performance gaps"
+    },
+    {
+      "kpi_id": "on_hand_inventory",
+      "business_name": "On-hand inventory",
+      "candidate_fact": "fact_on_hand_inventory",
+      "candidate_source_entities": [
+        "inventory_snapshot",
+        "inventory_transaction",
+        "workflow_action"
+      ],
+      "candidate_source_fields": [],
+      "candidate_expression": null,
+      "mapping_status": "candidate_requires_field_and_formula_validation",
+      "missing_source_entities": [],
+      "business_meaning": "Recorded physical stock at a point in time",
+      "business_purpose": "Understand stock position"
+    },
+    {
+      "kpi_id": "available_inventory",
+      "business_name": "Available inventory",
+      "candidate_fact": "fact_available_inventory",
+      "candidate_source_entities": [
+        "inventory_transaction",
+        "inventory_snapshot"
+      ],
+      "candidate_source_fields": [],
+      "candidate_expression": null,
+      "mapping_status": "candidate_requires_field_and_formula_validation",
+      "missing_source_entities": [],
+      "business_meaning": "Stock available under the agreed availability policy",
+      "business_purpose": "Support fulfillment and replenishment"
+    },
+    {
+      "kpi_id": "days_of_supply",
+      "business_name": "Days of supply",
+      "candidate_fact": "fact_days_of_supply",
+      "candidate_source_entities": [
+        "supplier"
+      ],
+      "candidate_source_fields": [],
+      "candidate_expression": null,
+      "mapping_status": "candidate_requires_field_and_formula_validation",
+      "missing_source_entities": [],
+      "business_meaning": "Available inventory relative to expected daily demand",
+      "business_purpose": "Identify shortage and excess risk"
+    },
+    {
+      "kpi_id": "stockout_rate",
+      "business_name": "Stockout rate",
+      "candidate_fact": "fact_stockout_rate",
+      "candidate_source_entities": [
+        "demand_forecast"
+      ],
+      "candidate_source_fields": [],
+      "candidate_expression": null,
+      "mapping_status": "candidate_requires_field_and_formula_validation",
+      "missing_source_entities": [],
+      "business_meaning": "Eligible product-location periods with stockout divided by eligible periods",
+      "business_purpose": "Monitor availability"
+    },
+    {
+      "kpi_id": "excess_inventory",
+      "business_name": "Excess inventory",
+      "candidate_fact": "fact_excess_inventory",
+      "candidate_source_entities": [
+        "inventory_transaction",
+        "inventory_snapshot"
+      ],
+      "candidate_source_fields": [],
+      "candidate_expression": null,
+      "mapping_status": "candidate_requires_field_and_formula_validation",
+      "missing_source_entities": [],
+      "business_meaning": "Inventory above an approved policy or demand threshold",
+      "business_purpose": "Reduce overstock"
+    },
+    {
+      "kpi_id": "aging_inventory",
+      "business_name": "Aging inventory",
+      "candidate_fact": "fact_aging_inventory",
+      "candidate_source_entities": [
+        "inventory_transaction",
+        "inventory_snapshot"
+      ],
+      "candidate_source_fields": [],
+      "candidate_expression": null,
+      "mapping_status": "candidate_requires_field_and_formula_validation",
+      "missing_source_entities": [],
+      "business_meaning": "Inventory grouped by time since receipt or another approved age basis",
+      "business_purpose": "Identify slow-moving stock"
+    },
+    {
+      "kpi_id": "inventory_turnover",
+      "business_name": "Inventory turnover",
+      "candidate_fact": "fact_inventory_turnover",
+      "candidate_source_entities": [
+        "inventory_transaction",
+        "inventory_snapshot"
+      ],
+      "candidate_source_fields": [],
+      "candidate_expression": null,
+      "mapping_status": "candidate_requires_field_and_formula_validation",
+      "missing_source_entities": [],
+      "business_meaning": "Cost of goods sold relative to average inventory under an agreed period",
+      "business_purpose": "Measure inventory productivity"
+    },
+    {
+      "kpi_id": "supplier_on_time_rate",
+      "business_name": "Supplier on-time rate",
+      "candidate_fact": "fact_supplier_on_time_rate",
+      "candidate_source_entities": [
+        "supplier",
+        "inventory_transaction",
+        "workflow_action"
+      ],
+      "candidate_source_fields": [],
+      "candidate_expression": null,
+      "mapping_status": "candidate_requires_field_and_formula_validation",
+      "missing_source_entities": [],
+      "business_meaning": "Due orders or lines received on time under an approved definition",
+      "business_purpose": "Measure reliability"
+    },
+    {
+      "kpi_id": "average_lead_time",
+      "business_name": "Average lead time",
+      "candidate_fact": "fact_average_lead_time",
+      "candidate_source_entities": [
+        "supplier",
+        "workflow_action",
+        "sales_order"
+      ],
+      "candidate_source_fields": [],
+      "candidate_expression": null,
+      "mapping_status": "candidate_requires_field_and_formula_validation",
+      "missing_source_entities": [],
+      "business_meaning": "Time between defined order and receipt milestones",
+      "business_purpose": "Improve planning"
+    },
+    {
+      "kpi_id": "lead_time_variance",
+      "business_name": "Lead-time variance",
+      "candidate_fact": "fact_lead_time_variance",
+      "candidate_source_entities": [
+        "supplier",
+        "workflow_action",
+        "sales_order"
+      ],
+      "candidate_source_fields": [],
+      "candidate_expression": null,
+      "mapping_status": "candidate_requires_field_and_formula_validation",
+      "missing_source_entities": [],
+      "business_meaning": "Difference between expected/promised and actual lead time",
+      "business_purpose": "Detect supplier instability"
+    },
+    {
+      "kpi_id": "fill_rate",
+      "business_name": "Fill rate",
+      "candidate_fact": "fact_fill_rate",
+      "candidate_source_entities": [
+        "demand_forecast"
+      ],
+      "candidate_source_fields": [],
+      "candidate_expression": null,
+      "mapping_status": "candidate_requires_field_and_formula_validation",
+      "missing_source_entities": [],
+      "business_meaning": "Received quantity relative to ordered quantity",
+      "business_purpose": "Measure fulfillment completeness"
+    },
+    {
+      "kpi_id": "late_purchase_orders",
+      "business_name": "Late purchase orders",
+      "candidate_fact": "fact_late_purchase_orders",
+      "candidate_source_entities": [
+        "purchase_order_line",
+        "purchase_order"
+      ],
+      "candidate_source_fields": [],
+      "candidate_expression": null,
+      "mapping_status": "candidate_requires_field_and_formula_validation",
+      "missing_source_entities": [],
+      "business_meaning": "Orders or lines past their expected receipt date",
+      "business_purpose": "Prioritize follow-up"
+    },
+    {
+      "kpi_id": "promotion_sales",
+      "business_name": "Promotion sales",
+      "candidate_fact": "fact_promotion_sales",
+      "candidate_source_entities": [
+        "sales_order_line",
+        "sales_order",
+        "promotion_product_location"
+      ],
+      "candidate_source_fields": [],
+      "candidate_expression": null,
+      "mapping_status": "candidate_requires_field_and_formula_validation",
+      "missing_source_entities": [],
+      "business_meaning": "Sales attributed to promotion scope under an agreed attribution rule",
+      "business_purpose": "Monitor activity"
+    },
+    {
+      "kpi_id": "promotion_lift",
+      "business_name": "Promotion lift %",
+      "candidate_fact": "fact_promotion_lift",
+      "candidate_source_entities": [
+        "promotion_product_location",
+        "promotion_application",
+        "promotion"
+      ],
+      "candidate_source_fields": [],
+      "candidate_expression": null,
+      "mapping_status": "candidate_requires_field_and_formula_validation",
+      "missing_source_entities": [],
+      "business_meaning": "Actual sales compared with an approved baseline",
+      "business_purpose": "Evaluate incremental demand"
+    },
+    {
+      "kpi_id": "incremental_units",
+      "business_name": "Incremental units",
+      "candidate_fact": null,
+      "candidate_source_entities": [],
+      "candidate_source_fields": [],
+      "candidate_expression": null,
+      "mapping_status": "unmapped_requires_analyst_review",
+      "missing_source_entities": [],
+      "business_meaning": "Actual units less baseline units",
+      "business_purpose": "Quantify additional volume"
+    },
+    {
+      "kpi_id": "incremental_margin",
+      "business_name": "Incremental margin",
+      "candidate_fact": null,
+      "candidate_source_entities": [],
+      "candidate_source_fields": [],
+      "candidate_expression": null,
+      "mapping_status": "unmapped_requires_analyst_review",
+      "missing_source_entities": [],
+      "business_meaning": "Incremental revenue less relevant incremental costs",
+      "business_purpose": "Determine economic value"
+    },
+    {
+      "kpi_id": "discount_rate",
+      "business_name": "Discount rate",
+      "candidate_fact": "fact_discount_rate",
+      "candidate_source_entities": [
+        "sales_order_line",
+        "promotion_application",
+        "promotion"
+      ],
+      "candidate_source_fields": [],
+      "candidate_expression": null,
+      "mapping_status": "candidate_requires_field_and_formula_validation",
+      "missing_source_entities": [],
+      "business_meaning": "Discount amount relative to an agreed sales base",
+      "business_purpose": "Monitor promotional investment"
+    },
+    {
+      "kpi_id": "promotion_roi",
+      "business_name": "Promotion ROI",
+      "candidate_fact": "fact_promotion_roi",
+      "candidate_source_entities": [
+        "promotion_product_location",
+        "promotion_application",
+        "promotion"
+      ],
+      "candidate_source_fields": [],
+      "candidate_expression": null,
+      "mapping_status": "candidate_requires_field_and_formula_validation",
+      "missing_source_entities": [],
+      "business_meaning": "Incremental benefit relative to promotion cost under an approved formula",
+      "business_purpose": "Compare promotional effectiveness"
+    },
+    {
+      "kpi_id": "recommendations_presented",
+      "business_name": "Recommendations presented",
+      "candidate_fact": null,
+      "candidate_source_entities": [],
+      "candidate_source_fields": [],
+      "candidate_expression": null,
+      "mapping_status": "unmapped_requires_analyst_review",
+      "missing_source_entities": [],
+      "business_meaning": "Recommendations actually shown to users",
+      "business_purpose": "Understand software usage"
+    },
+    {
+      "kpi_id": "recommendation_acceptance_rate",
+      "business_name": "Recommendation acceptance rate",
+      "candidate_fact": "fact_recommendation_acceptance_rate",
+      "candidate_source_entities": [
+        "workflow_action",
+        "recommendation_event",
+        "demand_forecast"
+      ],
+      "candidate_source_fields": [],
+      "candidate_expression": null,
+      "mapping_status": "candidate_requires_field_and_formula_validation",
+      "missing_source_entities": [],
+      "business_meaning": "Accepted recommendations divided by eligible recommendations presented",
+      "business_purpose": "Assess recommendation usefulness"
+    },
+    {
+      "kpi_id": "recommendation_rejection_rate",
+      "business_name": "Recommendation rejection rate",
+      "candidate_fact": "fact_recommendation_rejection_rate",
+      "candidate_source_entities": [
+        "workflow_action",
+        "recommendation_event",
+        "demand_forecast"
+      ],
+      "candidate_source_fields": [],
+      "candidate_expression": null,
+      "mapping_status": "candidate_requires_field_and_formula_validation",
+      "missing_source_entities": [],
+      "business_meaning": "Rejected recommendations divided by eligible recommendations presented",
+      "business_purpose": "Identify potential quality or policy problems"
+    },
+    {
+      "kpi_id": "action_completion_rate",
+      "business_name": "Action completion rate",
+      "candidate_fact": "fact_action_completion_rate",
+      "candidate_source_entities": [
+        "workflow_action",
+        "sales_order_line",
+        "sales_order"
+      ],
+      "candidate_source_fields": [],
+      "candidate_expression": null,
+      "mapping_status": "candidate_requires_field_and_formula_validation",
+      "missing_source_entities": [],
+      "business_meaning": "Successfully completed actions divided by accepted actions eligible for execution",
+      "business_purpose": "Measure execution reliability"
+    },
+    {
+      "kpi_id": "time_to_resolve_exception",
+      "business_name": "Time to resolve exception",
+      "candidate_fact": "fact_time_to_resolve_exception",
+      "candidate_source_entities": [
+        "sales_order",
+        "inventory_transaction",
+        "inventory_snapshot"
+      ],
+      "candidate_source_fields": [],
+      "candidate_expression": null,
+      "mapping_status": "candidate_requires_field_and_formula_validation",
+      "missing_source_entities": [],
+      "business_meaning": "Elapsed time from exception identification to resolution",
+      "business_purpose": "Improve operational responsiveness"
+    },
+    {
+      "kpi_id": "outcome_attainment_rate",
+      "business_name": "Outcome attainment rate",
+      "candidate_fact": "fact_outcome_attainment_rate",
+      "candidate_source_entities": [
+        "outcome_assessment",
+        "demand_forecast"
+      ],
+      "candidate_source_fields": [],
+      "candidate_expression": null,
+      "mapping_status": "candidate_requires_field_and_formula_validation",
+      "missing_source_entities": [],
+      "business_meaning": "Actions that meet their defined outcome criteria divided by actions with measurable outcomes",
+      "business_purpose": "Measure business effectiveness"
+    },
+    {
+      "kpi_id": "estimated_versus_realized_impact",
+      "business_name": "Estimated versus realized impact",
+      "candidate_fact": "fact_estimated_versus_realized_impact",
+      "candidate_source_entities": [
+        "workflow_action"
+      ],
+      "candidate_source_fields": [],
+      "candidate_expression": null,
+      "mapping_status": "candidate_requires_field_and_formula_validation",
+      "missing_source_entities": [],
+      "business_meaning": "Difference between predicted and observed action impact",
+      "business_purpose": "Improve recommendation quality"
+    }
+  ],
+  "candidate_fact_names": [
+    "fact_action_completion_rate",
+    "fact_aging_inventory",
+    "fact_available_inventory",
+    "fact_average_lead_time",
+    "fact_average_selling_price",
+    "fact_days_of_supply",
+    "fact_discount_rate",
+    "fact_estimated_versus_realized_impact",
+    "fact_excess_inventory",
+    "fact_fill_rate",
+    "fact_gross_margin",
+    "fact_inventory_turnover",
+    "fact_late_purchase_orders",
+    "fact_lead_time_variance",
+    "fact_net_sales",
+    "fact_on_hand_inventory",
+    "fact_outcome_attainment_rate",
+    "fact_promotion_lift",
+    "fact_promotion_roi",
+    "fact_promotion_sales",
+    "fact_recommendation_acceptance_rate",
+    "fact_recommendation_rejection_rate",
+    "fact_sales_versus_plan",
+    "fact_stockout_rate",
+    "fact_supplier_on_time_rate",
+    "fact_time_to_resolve_exception"
+  ],
+  "dimension_candidates": [],
+  "source_entity_count": 21,
+  "mapping_method": "intent_source_evidence_heuristic_candidate"
+}

@@ -1,0 +1,194 @@
+erDiagram
+    dim_date {
+        string date_key PK
+        string calendar_date
+        string day
+        string week
+        string month
+        string quarter
+        string year
+    }
+    dim_product {
+        string product_key PK
+        string product_id
+        string sku
+        string product_name
+        string category_id
+        string brand
+        string subcategory
+        string product_status
+        string effective_from
+        string effective_to
+    }
+    dim_category {
+        string category_key PK
+        string category_id
+        string category_name
+        string parent_category_id
+    }
+    dim_location {
+        string location_key PK
+        string location_id
+        string location_name
+        string location_type
+        string region
+        string district
+        string city
+        string state
+        string country
+    }
+    dim_supplier {
+        string supplier_key PK
+        string supplier_id
+        string supplier_name
+        string supplier_tier
+        string supplier_status
+        string default_lead_time_days
+    }
+    dim_promotion {
+        string promotion_key PK
+        string promotion_id
+        string promotion_name
+        string promotion_type
+        string start_date
+        string end_date
+        string discount_type
+        string discount_value
+    }
+    dim_app_user {
+        string app_user_key PK
+        string user_id
+        string role
+        string team
+        string active_flag
+    }
+    fact_action_completion_rate {
+        bigint record_key PK
+        decimal mapped_measure_requires_validation
+    }
+    fact_aging_inventory {
+        bigint record_key PK
+        decimal mapped_measure_requires_validation
+    }
+    fact_available_inventory {
+        bigint record_key PK
+        decimal mapped_measure_requires_validation
+    }
+    fact_average_lead_time {
+        bigint record_key PK
+        decimal mapped_measure_requires_validation
+    }
+    fact_average_selling_price {
+        bigint record_key PK
+        decimal mapped_measure_requires_validation
+    }
+    fact_days_of_supply {
+        bigint record_key PK
+        decimal mapped_measure_requires_validation
+    }
+    fact_discount_rate {
+        bigint record_key PK
+        decimal mapped_measure_requires_validation
+    }
+    fact_estimated_versus_realized_impact {
+        bigint record_key PK
+        decimal mapped_measure_requires_validation
+    }
+    fact_excess_inventory {
+        bigint record_key PK
+        decimal mapped_measure_requires_validation
+    }
+    fact_fill_rate {
+        bigint record_key PK
+        decimal mapped_measure_requires_validation
+    }
+    fact_gross_margin {
+        bigint record_key PK
+        decimal mapped_measure_requires_validation
+    }
+    fact_inventory_turnover {
+        bigint record_key PK
+        decimal mapped_measure_requires_validation
+    }
+    fact_late_purchase_orders {
+        bigint record_key PK
+        decimal mapped_measure_requires_validation
+    }
+    fact_lead_time_variance {
+        bigint record_key PK
+        decimal mapped_measure_requires_validation
+    }
+    fact_net_sales {
+        bigint record_key PK
+        decimal mapped_measure_requires_validation
+    }
+    fact_on_hand_inventory {
+        bigint record_key PK
+        decimal mapped_measure_requires_validation
+    }
+    fact_outcome_attainment_rate {
+        bigint record_key PK
+        decimal mapped_measure_requires_validation
+    }
+    fact_promotion_lift {
+        bigint record_key PK
+        decimal mapped_measure_requires_validation
+    }
+    fact_promotion_roi {
+        bigint record_key PK
+        decimal mapped_measure_requires_validation
+    }
+    fact_promotion_sales {
+        bigint record_key PK
+        decimal mapped_measure_requires_validation
+    }
+    fact_recommendation_acceptance_rate {
+        bigint record_key PK
+        decimal mapped_measure_requires_validation
+    }
+    fact_recommendation_rejection_rate {
+        bigint record_key PK
+        decimal mapped_measure_requires_validation
+    }
+    fact_sales_versus_plan {
+        bigint record_key PK
+        decimal mapped_measure_requires_validation
+    }
+    fact_stockout_rate {
+        bigint record_key PK
+        decimal mapped_measure_requires_validation
+    }
+    fact_supplier_on_time_rate {
+        bigint record_key PK
+        decimal mapped_measure_requires_validation
+    }
+    fact_time_to_resolve_exception {
+        bigint record_key PK
+        decimal mapped_measure_requires_validation
+    }
+    dim_date ||--o{ fact_action_completion_rate : "contributes to"
+    dim_date ||--o{ fact_aging_inventory : "contributes to"
+    dim_date ||--o{ fact_available_inventory : "contributes to"
+    dim_date ||--o{ fact_average_lead_time : "contributes to"
+    dim_date ||--o{ fact_average_selling_price : "contributes to"
+    dim_date ||--o{ fact_days_of_supply : "contributes to"
+    dim_date ||--o{ fact_discount_rate : "contributes to"
+    dim_date ||--o{ fact_estimated_versus_realized_impact : "contributes to"
+    dim_date ||--o{ fact_excess_inventory : "contributes to"
+    dim_date ||--o{ fact_fill_rate : "contributes to"
+    dim_date ||--o{ fact_gross_margin : "contributes to"
+    dim_date ||--o{ fact_inventory_turnover : "contributes to"
+    dim_date ||--o{ fact_late_purchase_orders : "contributes to"
+    dim_date ||--o{ fact_lead_time_variance : "contributes to"
+    dim_date ||--o{ fact_net_sales : "contributes to"
+    dim_date ||--o{ fact_on_hand_inventory : "contributes to"
+    dim_date ||--o{ fact_outcome_attainment_rate : "contributes to"
+    dim_date ||--o{ fact_promotion_lift : "contributes to"
+    dim_date ||--o{ fact_promotion_roi : "contributes to"
+    dim_date ||--o{ fact_promotion_sales : "contributes to"
+    dim_date ||--o{ fact_recommendation_acceptance_rate : "contributes to"
+    dim_date ||--o{ fact_recommendation_rejection_rate : "contributes to"
+    dim_date ||--o{ fact_sales_versus_plan : "contributes to"
+    dim_date ||--o{ fact_stockout_rate : "contributes to"
+    dim_date ||--o{ fact_supplier_on_time_rate : "contributes to"
+    dim_date ||--o{ fact_time_to_resolve_exception : "contributes to"

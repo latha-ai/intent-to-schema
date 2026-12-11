@@ -1,0 +1,4 @@
+[2026-12-11T04:22:07+00:00] START 03_map_business_concepts - Map business concepts to source evidence
+[2026-12-11T04:22:07+00:00] INPUT {'business_requirements': 'step_01/output/business_requirements.json', 'source_profile': 'step_02/output/source_profile.json'}
+[2026-12-11T04:22:07+00:00] OUTPUT artifact keys=['kpi_mappings', 'candidate_fact_names', 'dimension_candidates', 'source_entity_count', 'mapping_method']
+[2026-12-11T04:22:07+00:00] COMPLETE elapsed_ms=0

@@ -1,0 +1,9 @@
+{
+  "step": "04_validate_grain_relationships",
+  "title": "Validate grains, keys and relationships",
+  "input_description": "source profile + mappings -> validation_report.json; review grain, key, cardinality, and lineage findings.",
+  "inputs": {
+    "source_profile": "step_02/output/source_profile.json",
+    "concept_mappings": "step_03/output/concept_mappings.json"
+  }
+}

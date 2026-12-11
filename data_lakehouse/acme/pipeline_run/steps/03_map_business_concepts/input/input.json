@@ -1,0 +1,9 @@
+{
+  "step": "03_map_business_concepts",
+  "title": "Map business concepts to source evidence",
+  "input_description": "requirements + source profile -> concept_mappings.json; review and confirm candidate KPI-to-source mappings.",
+  "inputs": {
+    "business_requirements": "step_01/output/business_requirements.json",
+    "source_profile": "step_02/output/source_profile.json"
+  }
+}

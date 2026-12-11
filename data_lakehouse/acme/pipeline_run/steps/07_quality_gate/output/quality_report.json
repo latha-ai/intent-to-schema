@@ -1,0 +1,212 @@
+{
+  "release_status": "needs_business_and_data_validation",
+  "checks": {
+    "intent_parsed": true,
+    "kpis_extracted": 31,
+    "all_fact_grains_declared": true,
+    "all_kpis_have_mapping_record": true,
+    "unresolved_kpis_visible": true,
+    "source_relationships_checked": true
+  },
+  "blocked_or_pending_kpis": [
+    {
+      "kpi_id": "net_sales",
+      "status": "candidate_requires_field_and_formula_validation",
+      "candidate_fact": "fact_net_sales"
+    },
+    {
+      "kpi_id": "units_sold",
+      "status": "unmapped_requires_analyst_review",
+      "candidate_fact": null
+    },
+    {
+      "kpi_id": "gross_margin",
+      "status": "candidate_requires_field_and_formula_validation",
+      "candidate_fact": "fact_gross_margin"
+    },
+    {
+      "kpi_id": "gross_margin",
+      "status": "candidate_requires_field_and_formula_validation",
+      "candidate_fact": "fact_gross_margin"
+    },
+    {
+      "kpi_id": "average_selling_price",
+      "status": "candidate_requires_field_and_formula_validation",
+      "candidate_fact": "fact_average_selling_price"
+    },
+    {
+      "kpi_id": "sales_versus_plan",
+      "status": "candidate_requires_field_and_formula_validation",
+      "candidate_fact": "fact_sales_versus_plan"
+    },
+    {
+      "kpi_id": "on_hand_inventory",
+      "status": "candidate_requires_field_and_formula_validation",
+      "candidate_fact": "fact_on_hand_inventory"
+    },
+    {
+      "kpi_id": "available_inventory",
+      "status": "candidate_requires_field_and_formula_validation",
+      "candidate_fact": "fact_available_inventory"
+    },
+    {
+      "kpi_id": "days_of_supply",
+      "status": "candidate_requires_field_and_formula_validation",
+      "candidate_fact": "fact_days_of_supply"
+    },
+    {
+      "kpi_id": "stockout_rate",
+      "status": "candidate_requires_field_and_formula_validation",
+      "candidate_fact": "fact_stockout_rate"
+    },
+    {
+      "kpi_id": "excess_inventory",
+      "status": "candidate_requires_field_and_formula_validation",
+      "candidate_fact": "fact_excess_inventory"
+    },
+    {
+      "kpi_id": "aging_inventory",
+      "status": "candidate_requires_field_and_formula_validation",
+      "candidate_fact": "fact_aging_inventory"
+    },
+    {
+      "kpi_id": "inventory_turnover",
+      "status": "candidate_requires_field_and_formula_validation",
+      "candidate_fact": "fact_inventory_turnover"
+    },
+    {
+      "kpi_id": "supplier_on_time_rate",
+      "status": "candidate_requires_field_and_formula_validation",
+      "candidate_fact": "fact_supplier_on_time_rate"
+    },
+    {
+      "kpi_id": "average_lead_time",
+      "status": "candidate_requires_field_and_formula_validation",
+      "candidate_fact": "fact_average_lead_time"
+    },
+    {
+      "kpi_id": "lead_time_variance",
+      "status": "candidate_requires_field_and_formula_validation",
+      "candidate_fact": "fact_lead_time_variance"
+    },
+    {
+      "kpi_id": "fill_rate",
+      "status": "candidate_requires_field_and_formula_validation",
+      "candidate_fact": "fact_fill_rate"
+    },
+    {
+      "kpi_id": "late_purchase_orders",
+      "status": "candidate_requires_field_and_formula_validation",
+      "candidate_fact": "fact_late_purchase_orders"
+    },
+    {
+      "kpi_id": "promotion_sales",
+      "status": "candidate_requires_field_and_formula_validation",
+      "candidate_fact": "fact_promotion_sales"
+    },
+    {
+      "kpi_id": "promotion_lift",
+      "status": "candidate_requires_field_and_formula_validation",
+      "candidate_fact": "fact_promotion_lift"
+    },
+    {
+      "kpi_id": "incremental_units",
+      "status": "unmapped_requires_analyst_review",
+      "candidate_fact": null
+    },
+    {
+      "kpi_id": "incremental_margin",
+      "status": "unmapped_requires_analyst_review",
+      "candidate_fact": null
+    },
+    {
+      "kpi_id": "discount_rate",
+      "status": "candidate_requires_field_and_formula_validation",
+      "candidate_fact": "fact_discount_rate"
+    },
+    {
+      "kpi_id": "promotion_roi",
+      "status": "candidate_requires_field_and_formula_validation",
+      "candidate_fact": "fact_promotion_roi"
+    },
+    {
+      "kpi_id": "recommendations_presented",
+      "status": "unmapped_requires_analyst_review",
+      "candidate_fact": null
+    },
+    {
+      "kpi_id": "recommendation_acceptance_rate",
+      "status": "candidate_requires_field_and_formula_validation",
+      "candidate_fact": "fact_recommendation_acceptance_rate"
+    },
+    {
+      "kpi_id": "recommendation_rejection_rate",
+      "status": "candidate_requires_field_and_formula_validation",
+      "candidate_fact": "fact_recommendation_rejection_rate"
+    },
+    {
+      "kpi_id": "action_completion_rate",
+      "status": "candidate_requires_field_and_formula_validation",
+      "candidate_fact": "fact_action_completion_rate"
+    },
+    {
+      "kpi_id": "time_to_resolve_exception",
+      "status": "candidate_requires_field_and_formula_validation",
+      "candidate_fact": "fact_time_to_resolve_exception"
+    },
+    {
+      "kpi_id": "outcome_attainment_rate",
+      "status": "candidate_requires_field_and_formula_validation",
+      "candidate_fact": "fact_outcome_attainment_rate"
+    },
+    {
+      "kpi_id": "estimated_versus_realized_impact",
+      "status": "candidate_requires_field_and_formula_validation",
+      "candidate_fact": "fact_estimated_versus_realized_impact"
+    }
+  ],
+  "issues": [
+    {
+      "type": "known_source_gap",
+      "gap_id": "G001",
+      "concept": "approved_net_sales_policy",
+      "detail": "Return, tax, shipping, cancellation and discount treatment requires business confirmation."
+    },
+    {
+      "type": "known_source_gap",
+      "gap_id": "G002",
+      "concept": "approved_cost_of_goods_sold_policy",
+      "detail": "Unit cost is present as a candidate field but authoritative cost and timing policy are not confirmed."
+    },
+    {
+      "type": "known_source_gap",
+      "gap_id": "G003",
+      "concept": "stockout_observation",
+      "detail": "A periodic inventory snapshot may miss intraday stockouts and availability semantics are not confirmed."
+    },
+    {
+      "type": "known_source_gap",
+      "gap_id": "G004",
+      "concept": "promotion_baseline",
+      "detail": "No baseline or control-group source is declared; causal lift cannot be computed from sales alone."
+    },
+    {
+      "type": "known_source_gap",
+      "gap_id": "G005",
+      "concept": "recommendation_outcome_linkage",
+      "detail": "Stable recommendation/action IDs are candidates and must be checked for complete lifecycle coverage."
+    },
+    {
+      "type": "known_source_gap",
+      "gap_id": "G006",
+      "concept": "sales_plan_target",
+      "detail": "No approved sales plan or KPI target entity is included."
+    }
+  ],
+  "required_human_approvals": [
+    "Approve KPI formulas, denominators, exclusions and zero-denominator behavior.",
+    "Approve grain, timestamps, history and measure additivity.",
+    "Validate source keys, cardinality, joins and actual data quality.",
+    "Approve targets, freshness, ownership and row-level access."
+  ]
+}

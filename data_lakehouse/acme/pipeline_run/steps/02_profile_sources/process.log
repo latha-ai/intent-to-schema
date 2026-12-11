@@ -1,0 +1,4 @@
+[2026-12-11T04:22:01+00:00] START 02_profile_sources - Profile source catalog
+[2026-12-11T04:22:01+00:00] INPUT {'source_schema_file': '/Users/ssamala/LSWork/intent-to-schema/data_lakehouse/acme/data.json', 'source_entity_count': 21}
+[2026-12-11T04:22:01+00:00] OUTPUT artifact keys=['catalog_name', 'catalog_status', 'entity_count', 'source_count', 'entities', 'relationships', 'known_source_gaps', 'profiling_note']
+[2026-12-11T04:22:01+00:00] COMPLETE elapsed_ms=0

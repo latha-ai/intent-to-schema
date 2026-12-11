@@ -1,0 +1,6 @@
+{
+  "step": "04_validate_grain_relationships",
+  "title": "Validate grain, keys and relationships",
+  "input": "source_profile.json + concept_mappings.json",
+  "description": "Check source references, declared fact grains, key availability and known fanout/policy risks. Actual row-level integrity still requires live data."
+}

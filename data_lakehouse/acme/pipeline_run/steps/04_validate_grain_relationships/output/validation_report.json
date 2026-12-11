@@ -1,0 +1,547 @@
+{
+  "validated_fact_candidates": [
+    {
+      "fact_name": "fact_action_completion_rate",
+      "grain": "one row at the source grain declared for the mapped entities",
+      "source_entities": [
+        "workflow_action",
+        "sales_order_line",
+        "sales_order"
+      ],
+      "dimensions": [
+        "date",
+        "business_key"
+      ],
+      "measures": [
+        "mapped_measure_requires_validation"
+      ],
+      "fact_type": "candidate_generic_fact",
+      "validation_status": "candidate_valid",
+      "missing_source_entities": [],
+      "entities_without_primary_key": []
+    },
+    {
+      "fact_name": "fact_aging_inventory",
+      "grain": "one row at the source grain declared for the mapped entities",
+      "source_entities": [
+        "inventory_transaction",
+        "inventory_snapshot"
+      ],
+      "dimensions": [
+        "date",
+        "business_key"
+      ],
+      "measures": [
+        "mapped_measure_requires_validation"
+      ],
+      "fact_type": "candidate_generic_fact",
+      "validation_status": "candidate_valid",
+      "missing_source_entities": [],
+      "entities_without_primary_key": []
+    },
+    {
+      "fact_name": "fact_available_inventory",
+      "grain": "one row at the source grain declared for the mapped entities",
+      "source_entities": [
+        "inventory_transaction",
+        "inventory_snapshot"
+      ],
+      "dimensions": [
+        "date",
+        "business_key"
+      ],
+      "measures": [
+        "mapped_measure_requires_validation"
+      ],
+      "fact_type": "candidate_generic_fact",
+      "validation_status": "candidate_valid",
+      "missing_source_entities": [],
+      "entities_without_primary_key": []
+    },
+    {
+      "fact_name": "fact_average_lead_time",
+      "grain": "one row at the source grain declared for the mapped entities",
+      "source_entities": [
+        "supplier",
+        "workflow_action",
+        "sales_order"
+      ],
+      "dimensions": [
+        "date",
+        "business_key"
+      ],
+      "measures": [
+        "mapped_measure_requires_validation"
+      ],
+      "fact_type": "candidate_generic_fact",
+      "validation_status": "candidate_valid",
+      "missing_source_entities": [],
+      "entities_without_primary_key": []
+    },
+    {
+      "fact_name": "fact_average_selling_price",
+      "grain": "one row at the source grain declared for the mapped entities",
+      "source_entities": [
+        "sales_order_line"
+      ],
+      "dimensions": [
+        "date",
+        "business_key"
+      ],
+      "measures": [
+        "mapped_measure_requires_validation"
+      ],
+      "fact_type": "candidate_generic_fact",
+      "validation_status": "candidate_valid",
+      "missing_source_entities": [],
+      "entities_without_primary_key": []
+    },
+    {
+      "fact_name": "fact_days_of_supply",
+      "grain": "one row at the source grain declared for the mapped entities",
+      "source_entities": [
+        "supplier"
+      ],
+      "dimensions": [
+        "date",
+        "business_key"
+      ],
+      "measures": [
+        "mapped_measure_requires_validation"
+      ],
+      "fact_type": "candidate_generic_fact",
+      "validation_status": "candidate_valid",
+      "missing_source_entities": [],
+      "entities_without_primary_key": []
+    },
+    {
+      "fact_name": "fact_discount_rate",
+      "grain": "one row at the source grain declared for the mapped entities",
+      "source_entities": [
+        "sales_order_line",
+        "promotion_application",
+        "promotion"
+      ],
+      "dimensions": [
+        "date",
+        "business_key"
+      ],
+      "measures": [
+        "mapped_measure_requires_validation"
+      ],
+      "fact_type": "candidate_generic_fact",
+      "validation_status": "candidate_valid",
+      "missing_source_entities": [],
+      "entities_without_primary_key": []
+    },
+    {
+      "fact_name": "fact_estimated_versus_realized_impact",
+      "grain": "one row at the source grain declared for the mapped entities",
+      "source_entities": [
+        "workflow_action"
+      ],
+      "dimensions": [
+        "date",
+        "business_key"
+      ],
+      "measures": [
+        "mapped_measure_requires_validation"
+      ],
+      "fact_type": "candidate_generic_fact",
+      "validation_status": "candidate_valid",
+      "missing_source_entities": [],
+      "entities_without_primary_key": []
+    },
+    {
+      "fact_name": "fact_excess_inventory",
+      "grain": "one row at the source grain declared for the mapped entities",
+      "source_entities": [
+        "inventory_transaction",
+        "inventory_snapshot"
+      ],
+      "dimensions": [
+        "date",
+        "business_key"
+      ],
+      "measures": [
+        "mapped_measure_requires_validation"
+      ],
+      "fact_type": "candidate_generic_fact",
+      "validation_status": "candidate_valid",
+      "missing_source_entities": [],
+      "entities_without_primary_key": []
+    },
+    {
+      "fact_name": "fact_fill_rate",
+      "grain": "one row at the source grain declared for the mapped entities",
+      "source_entities": [
+        "demand_forecast"
+      ],
+      "dimensions": [
+        "date",
+        "business_key"
+      ],
+      "measures": [
+        "mapped_measure_requires_validation"
+      ],
+      "fact_type": "candidate_generic_fact",
+      "validation_status": "candidate_valid",
+      "missing_source_entities": [],
+      "entities_without_primary_key": []
+    },
+    {
+      "fact_name": "fact_gross_margin",
+      "grain": "one row at the source grain declared for the mapped entities",
+      "source_entities": [
+        "sales_order_line"
+      ],
+      "dimensions": [
+        "date",
+        "business_key"
+      ],
+      "measures": [
+        "mapped_measure_requires_validation"
+      ],
+      "fact_type": "candidate_generic_fact",
+      "validation_status": "candidate_valid",
+      "missing_source_entities": [],
+      "entities_without_primary_key": []
+    },
+    {
+      "fact_name": "fact_inventory_turnover",
+      "grain": "one row at the source grain declared for the mapped entities",
+      "source_entities": [
+        "inventory_transaction",
+        "inventory_snapshot"
+      ],
+      "dimensions": [
+        "date",
+        "business_key"
+      ],
+      "measures": [
+        "mapped_measure_requires_validation"
+      ],
+      "fact_type": "candidate_generic_fact",
+      "validation_status": "candidate_valid",
+      "missing_source_entities": [],
+      "entities_without_primary_key": []
+    },
+    {
+      "fact_name": "fact_late_purchase_orders",
+      "grain": "one row at the source grain declared for the mapped entities",
+      "source_entities": [
+        "purchase_order_line",
+        "purchase_order"
+      ],
+      "dimensions": [
+        "date",
+        "business_key"
+      ],
+      "measures": [
+        "mapped_measure_requires_validation"
+      ],
+      "fact_type": "candidate_generic_fact",
+      "validation_status": "candidate_valid",
+      "missing_source_entities": [],
+      "entities_without_primary_key": []
+    },
+    {
+      "fact_name": "fact_lead_time_variance",
+      "grain": "one row at the source grain declared for the mapped entities",
+      "source_entities": [
+        "supplier",
+        "workflow_action",
+        "sales_order"
+      ],
+      "dimensions": [
+        "date",
+        "business_key"
+      ],
+      "measures": [
+        "mapped_measure_requires_validation"
+      ],
+      "fact_type": "candidate_generic_fact",
+      "validation_status": "candidate_valid",
+      "missing_source_entities": [],
+      "entities_without_primary_key": []
+    },
+    {
+      "fact_name": "fact_net_sales",
+      "grain": "one row at the source grain declared for the mapped entities",
+      "source_entities": [
+        "sales_order_line",
+        "sales_order"
+      ],
+      "dimensions": [
+        "date",
+        "business_key"
+      ],
+      "measures": [
+        "mapped_measure_requires_validation"
+      ],
+      "fact_type": "candidate_generic_fact",
+      "validation_status": "candidate_valid",
+      "missing_source_entities": [],
+      "entities_without_primary_key": []
+    },
+    {
+      "fact_name": "fact_on_hand_inventory",
+      "grain": "one row at the source grain declared for the mapped entities",
+      "source_entities": [
+        "inventory_snapshot",
+        "inventory_transaction",
+        "workflow_action"
+      ],
+      "dimensions": [
+        "date",
+        "business_key"
+      ],
+      "measures": [
+        "mapped_measure_requires_validation"
+      ],
+      "fact_type": "candidate_generic_fact",
+      "validation_status": "candidate_valid",
+      "missing_source_entities": [],
+      "entities_without_primary_key": []
+    },
+    {
+      "fact_name": "fact_outcome_attainment_rate",
+      "grain": "one row at the source grain declared for the mapped entities",
+      "source_entities": [
+        "outcome_assessment",
+        "demand_forecast"
+      ],
+      "dimensions": [
+        "date",
+        "business_key"
+      ],
+      "measures": [
+        "mapped_measure_requires_validation"
+      ],
+      "fact_type": "candidate_generic_fact",
+      "validation_status": "candidate_valid",
+      "missing_source_entities": [],
+      "entities_without_primary_key": []
+    },
+    {
+      "fact_name": "fact_promotion_lift",
+      "grain": "one row at the source grain declared for the mapped entities",
+      "source_entities": [
+        "promotion_product_location",
+        "promotion_application",
+        "promotion"
+      ],
+      "dimensions": [
+        "date",
+        "business_key"
+      ],
+      "measures": [
+        "mapped_measure_requires_validation"
+      ],
+      "fact_type": "candidate_generic_fact",
+      "validation_status": "candidate_valid",
+      "missing_source_entities": [],
+      "entities_without_primary_key": []
+    },
+    {
+      "fact_name": "fact_promotion_roi",
+      "grain": "one row at the source grain declared for the mapped entities",
+      "source_entities": [
+        "promotion_product_location",
+        "promotion_application",
+        "promotion"
+      ],
+      "dimensions": [
+        "date",
+        "business_key"
+      ],
+      "measures": [
+        "mapped_measure_requires_validation"
+      ],
+      "fact_type": "candidate_generic_fact",
+      "validation_status": "candidate_valid",
+      "missing_source_entities": [],
+      "entities_without_primary_key": []
+    },
+    {
+      "fact_name": "fact_promotion_sales",
+      "grain": "one row at the source grain declared for the mapped entities",
+      "source_entities": [
+        "sales_order_line",
+        "sales_order",
+        "promotion_product_location"
+      ],
+      "dimensions": [
+        "date",
+        "business_key"
+      ],
+      "measures": [
+        "mapped_measure_requires_validation"
+      ],
+      "fact_type": "candidate_generic_fact",
+      "validation_status": "candidate_valid",
+      "missing_source_entities": [],
+      "entities_without_primary_key": []
+    },
+    {
+      "fact_name": "fact_recommendation_acceptance_rate",
+      "grain": "one row at the source grain declared for the mapped entities",
+      "source_entities": [
+        "workflow_action",
+        "recommendation_event",
+        "demand_forecast"
+      ],
+      "dimensions": [
+        "date",
+        "business_key"
+      ],
+      "measures": [
+        "mapped_measure_requires_validation"
+      ],
+      "fact_type": "candidate_generic_fact",
+      "validation_status": "candidate_valid",
+      "missing_source_entities": [],
+      "entities_without_primary_key": []
+    },
+    {
+      "fact_name": "fact_recommendation_rejection_rate",
+      "grain": "one row at the source grain declared for the mapped entities",
+      "source_entities": [
+        "workflow_action",
+        "recommendation_event",
+        "demand_forecast"
+      ],
+      "dimensions": [
+        "date",
+        "business_key"
+      ],
+      "measures": [
+        "mapped_measure_requires_validation"
+      ],
+      "fact_type": "candidate_generic_fact",
+      "validation_status": "candidate_valid",
+      "missing_source_entities": [],
+      "entities_without_primary_key": []
+    },
+    {
+      "fact_name": "fact_sales_versus_plan",
+      "grain": "one row at the source grain declared for the mapped entities",
+      "source_entities": [
+        "sales_order_line",
+        "sales_order"
+      ],
+      "dimensions": [
+        "date",
+        "business_key"
+      ],
+      "measures": [
+        "mapped_measure_requires_validation"
+      ],
+      "fact_type": "candidate_generic_fact",
+      "validation_status": "candidate_valid",
+      "missing_source_entities": [],
+      "entities_without_primary_key": []
+    },
+    {
+      "fact_name": "fact_stockout_rate",
+      "grain": "one row at the source grain declared for the mapped entities",
+      "source_entities": [
+        "demand_forecast"
+      ],
+      "dimensions": [
+        "date",
+        "business_key"
+      ],
+      "measures": [
+        "mapped_measure_requires_validation"
+      ],
+      "fact_type": "candidate_generic_fact",
+      "validation_status": "candidate_valid",
+      "missing_source_entities": [],
+      "entities_without_primary_key": []
+    },
+    {
+      "fact_name": "fact_supplier_on_time_rate",
+      "grain": "one row at the source grain declared for the mapped entities",
+      "source_entities": [
+        "supplier",
+        "inventory_transaction",
+        "workflow_action"
+      ],
+      "dimensions": [
+        "date",
+        "business_key"
+      ],
+      "measures": [
+        "mapped_measure_requires_validation"
+      ],
+      "fact_type": "candidate_generic_fact",
+      "validation_status": "candidate_valid",
+      "missing_source_entities": [],
+      "entities_without_primary_key": []
+    },
+    {
+      "fact_name": "fact_time_to_resolve_exception",
+      "grain": "one row at the source grain declared for the mapped entities",
+      "source_entities": [
+        "sales_order",
+        "inventory_transaction",
+        "inventory_snapshot"
+      ],
+      "dimensions": [
+        "date",
+        "business_key"
+      ],
+      "measures": [
+        "mapped_measure_requires_validation"
+      ],
+      "fact_type": "candidate_generic_fact",
+      "validation_status": "candidate_valid",
+      "missing_source_entities": [],
+      "entities_without_primary_key": []
+    }
+  ],
+  "relationship_validation": {
+    "relationship_count": 12,
+    "status": "structural_reference_check_only",
+    "note": "Cardinality and data-level referential integrity require profiling actual rows."
+  },
+  "issues": [
+    {
+      "type": "known_source_gap",
+      "gap_id": "G001",
+      "concept": "approved_net_sales_policy",
+      "detail": "Return, tax, shipping, cancellation and discount treatment requires business confirmation."
+    },
+    {
+      "type": "known_source_gap",
+      "gap_id": "G002",
+      "concept": "approved_cost_of_goods_sold_policy",
+      "detail": "Unit cost is present as a candidate field but authoritative cost and timing policy are not confirmed."
+    },
+    {
+      "type": "known_source_gap",
+      "gap_id": "G003",
+      "concept": "stockout_observation",
+      "detail": "A periodic inventory snapshot may miss intraday stockouts and availability semantics are not confirmed."
+    },
+    {
+      "type": "known_source_gap",
+      "gap_id": "G004",
+      "concept": "promotion_baseline",
+      "detail": "No baseline or control-group source is declared; causal lift cannot be computed from sales alone."
+    },
+    {
+      "type": "known_source_gap",
+      "gap_id": "G005",
+      "concept": "recommendation_outcome_linkage",
+      "detail": "Stable recommendation/action IDs are candidates and must be checked for complete lifecycle coverage."
+    },
+    {
+      "type": "known_source_gap",
+      "gap_id": "G006",
+      "concept": "sales_plan_target",
+      "detail": "No approved sales plan or KPI target entity is included."
+    }
+  ]
+}

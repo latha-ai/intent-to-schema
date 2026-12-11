@@ -1,0 +1,69 @@
+{
+  "release_status": "needs_business_and_data_validation",
+  "checks": {
+    "intent_parsed": true,
+    "kpis_extracted": 6,
+    "all_fact_grains_declared": true,
+    "all_kpis_have_mapping_record": true,
+    "unresolved_kpis_visible": true,
+    "source_relationships_checked": true
+  },
+  "blocked_or_pending_kpis": [
+    {
+      "kpi_id": "on_time_delivery_rate",
+      "status": "candidate_requires_field_and_formula_validation",
+      "candidate_fact": "fact_on_time_delivery_rate"
+    },
+    {
+      "kpi_id": "first_attempt_delivery_rate",
+      "status": "candidate_requires_field_and_formula_validation",
+      "candidate_fact": "fact_first_attempt_delivery_rate"
+    },
+    {
+      "kpi_id": "cost_per_parcel",
+      "status": "candidate_requires_field_and_formula_validation",
+      "candidate_fact": "fact_cost_per_parcel"
+    },
+    {
+      "kpi_id": "parcels_per_route",
+      "status": "candidate_requires_field_and_formula_validation",
+      "candidate_fact": "fact_parcels_per_route"
+    },
+    {
+      "kpi_id": "claim_rate",
+      "status": "candidate_requires_field_and_formula_validation",
+      "candidate_fact": "fact_claim_rate"
+    },
+    {
+      "kpi_id": "settled_claim_cost",
+      "status": "candidate_requires_field_and_formula_validation",
+      "candidate_fact": "fact_settled_claim_cost"
+    }
+  ],
+  "issues": [
+    {
+      "type": "known_source_gap",
+      "gap_id": "G001",
+      "concept": "on_time_policy",
+      "detail": "The authoritative delivery window and eligible shipment population require confirmation."
+    },
+    {
+      "type": "known_source_gap",
+      "gap_id": "G002",
+      "concept": "cost_per_parcel_denominator",
+      "detail": "Labor and fuel normalization policy is not confirmed."
+    },
+    {
+      "type": "known_source_gap",
+      "gap_id": "G003",
+      "concept": "claim_denominator",
+      "detail": "Claim eligibility and approved claim timing require confirmation."
+    }
+  ],
+  "required_human_approvals": [
+    "Approve KPI formulas, denominators, exclusions and zero-denominator behavior.",
+    "Approve grain, timestamps, history and measure additivity.",
+    "Validate source keys, cardinality, joins and actual data quality.",
+    "Approve targets, freshness, ownership and row-level access."
+  ]
+}

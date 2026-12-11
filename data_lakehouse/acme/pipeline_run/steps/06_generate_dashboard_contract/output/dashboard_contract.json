@@ -1,0 +1,248 @@
+{
+  "dashboard_name": "Acme Retail Operations",
+  "primary_user_goal": "Understand performance, identify exceptions, and take or approve the next best operational action.",
+  "pages": [
+    {
+      "page_id": "retail_operations_executive_overview",
+      "title": "Retail operations executive",
+      "audience": [
+        "Retail operations executive"
+      ],
+      "business_questions": [
+        "Are sales, gross margin, and inventory performance meeting plan?",
+        "Which regions, stores, or categories are driving the largest positive or negative changes?",
+        "Where are stockouts, excess inventory, or supplier problems putting results at risk?",
+        "Are corrective actions improving performance?",
+        "Which issues need escalation or investment?"
+      ],
+      "kpis": [
+        "net_sales",
+        "units_sold",
+        "gross_margin",
+        "gross_margin",
+        "average_selling_price",
+        "sales_versus_plan",
+        "on_hand_inventory",
+        "available_inventory",
+        "days_of_supply",
+        "stockout_rate",
+        "excess_inventory",
+        "aging_inventory",
+        "inventory_turnover",
+        "supplier_on_time_rate",
+        "average_lead_time",
+        "lead_time_variance",
+        "fill_rate",
+        "late_purchase_orders",
+        "promotion_sales",
+        "promotion_lift",
+        "incremental_units",
+        "incremental_margin",
+        "discount_rate",
+        "promotion_roi",
+        "recommendations_presented",
+        "recommendation_acceptance_rate",
+        "recommendation_rejection_rate",
+        "action_completion_rate",
+        "time_to_resolve_exception",
+        "outcome_attainment_rate",
+        "estimated_versus_realized_impact"
+      ],
+      "visuals": [
+        "KPI cards",
+        "trend analysis",
+        "exception list",
+        "drill-through detail"
+      ],
+      "intent_section": null,
+      "business_needs_extracted_from_intent": []
+    },
+    {
+      "page_id": "inventory_manager_overview",
+      "title": "Inventory manager",
+      "audience": [
+        "Inventory manager"
+      ],
+      "business_questions": [
+        "Which product-store combinations are at risk of stockout?",
+        "Which products have excess, aging, or slow-moving inventory?",
+        "What inventory is available, reserved, in transit, or already on order?",
+        "Can stock be transferred from one location to another?",
+        "What should be replenished, when, and in what quantity?"
+      ],
+      "kpis": [
+        "net_sales",
+        "units_sold",
+        "gross_margin",
+        "gross_margin",
+        "average_selling_price",
+        "sales_versus_plan",
+        "on_hand_inventory",
+        "available_inventory",
+        "days_of_supply",
+        "stockout_rate",
+        "excess_inventory",
+        "aging_inventory",
+        "inventory_turnover",
+        "supplier_on_time_rate",
+        "average_lead_time",
+        "lead_time_variance",
+        "fill_rate",
+        "late_purchase_orders",
+        "promotion_sales",
+        "promotion_lift",
+        "incremental_units",
+        "incremental_margin",
+        "discount_rate",
+        "promotion_roi",
+        "recommendations_presented",
+        "recommendation_acceptance_rate",
+        "recommendation_rejection_rate",
+        "action_completion_rate",
+        "time_to_resolve_exception",
+        "outcome_attainment_rate",
+        "estimated_versus_realized_impact"
+      ],
+      "visuals": [
+        "KPI cards",
+        "trend analysis",
+        "exception list",
+        "drill-through detail"
+      ],
+      "intent_section": null,
+      "business_needs_extracted_from_intent": []
+    },
+    {
+      "page_id": "procurement_manager_overview",
+      "title": "Procurement manager",
+      "audience": [
+        "Procurement manager"
+      ],
+      "business_questions": [
+        "Which suppliers or purchase orders are late or at risk?",
+        "Which late orders affect important products or stores?",
+        "Are actual supplier lead times consistent with expected lead times?",
+        "Which orders should be expedited, reallocated, or escalated?",
+        "Are supplier issues recurring?"
+      ],
+      "kpis": [
+        "net_sales",
+        "units_sold",
+        "gross_margin",
+        "gross_margin",
+        "average_selling_price",
+        "sales_versus_plan",
+        "on_hand_inventory",
+        "available_inventory",
+        "days_of_supply",
+        "stockout_rate",
+        "excess_inventory",
+        "aging_inventory",
+        "inventory_turnover",
+        "supplier_on_time_rate",
+        "average_lead_time",
+        "lead_time_variance",
+        "fill_rate",
+        "late_purchase_orders",
+        "promotion_sales",
+        "promotion_lift",
+        "incremental_units",
+        "incremental_margin",
+        "discount_rate",
+        "promotion_roi",
+        "recommendations_presented",
+        "recommendation_acceptance_rate",
+        "recommendation_rejection_rate",
+        "action_completion_rate",
+        "time_to_resolve_exception",
+        "outcome_attainment_rate",
+        "estimated_versus_realized_impact"
+      ],
+      "visuals": [
+        "KPI cards",
+        "trend analysis",
+        "exception list",
+        "drill-through detail"
+      ],
+      "intent_section": null,
+      "business_needs_extracted_from_intent": []
+    },
+    {
+      "page_id": "category_manager_overview",
+      "title": "Category manager",
+      "audience": [
+        "Category manager"
+      ],
+      "business_questions": [
+        "Which products and categories are growing or declining?",
+        "Are discounts generating incremental sales?",
+        "Did a promotion improve gross margin or merely shift sales between periods or products?",
+        "Which products should receive more, less, or different promotional support?",
+        "Are results different across stores or channels?"
+      ],
+      "kpis": [
+        "net_sales",
+        "units_sold",
+        "gross_margin",
+        "gross_margin",
+        "average_selling_price",
+        "sales_versus_plan",
+        "on_hand_inventory",
+        "available_inventory",
+        "days_of_supply",
+        "stockout_rate",
+        "excess_inventory",
+        "aging_inventory",
+        "inventory_turnover",
+        "supplier_on_time_rate",
+        "average_lead_time",
+        "lead_time_variance",
+        "fill_rate",
+        "late_purchase_orders",
+        "promotion_sales",
+        "promotion_lift",
+        "incremental_units",
+        "incremental_margin",
+        "discount_rate",
+        "promotion_roi",
+        "recommendations_presented",
+        "recommendation_acceptance_rate",
+        "recommendation_rejection_rate",
+        "action_completion_rate",
+        "time_to_resolve_exception",
+        "outcome_attainment_rate",
+        "estimated_versus_realized_impact"
+      ],
+      "visuals": [
+        "KPI cards",
+        "trend analysis",
+        "exception list",
+        "drill-through detail"
+      ],
+      "intent_section": null,
+      "business_needs_extracted_from_intent": []
+    }
+  ],
+  "global_filters": [
+    "date_range",
+    "region",
+    "business_unit",
+    "category",
+    "source"
+  ],
+  "common_dashboard_behaviors_extracted_from_intent": [
+    "Filter by date, region, store, channel, category, product, and supplier.",
+    "Compare current and historical periods.",
+    "Drill from an aggregate KPI to its contributing business records.",
+    "See KPI definitions, units, targets, and calculation caveats.",
+    "Identify stale, missing, or incomplete data.",
+    "Export or share permitted results.",
+    "Navigate from an exception to its recommendation and action history."
+  ],
+  "dashboard_contract_rules": [
+    "Every displayed KPI links to a governed definition and source lineage.",
+    "Uncomputable KPIs display a gap or unavailable state, never a fabricated value.",
+    "Drill-through must preserve row-level access controls.",
+    "Cross-fact visuals must aggregate each fact to a compatible grain before combination."
+  ]
+}

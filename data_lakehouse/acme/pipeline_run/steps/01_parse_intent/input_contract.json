@@ -1,0 +1,6 @@
+{
+  "step": "01_parse_intent",
+  "title": "Parse business intent",
+  "input": "intent.md",
+  "description": "Extract business goals, personas, workflows, artifacts, constraints, KPIs and unresolved questions. No source mapping or physical schema decisions happen here."
+}

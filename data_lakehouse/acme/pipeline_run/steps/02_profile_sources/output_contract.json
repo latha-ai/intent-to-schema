@@ -1,0 +1,6 @@
+{
+  "step": "02_profile_sources",
+  "title": "Profile source catalog",
+  "output": "source_profile.json",
+  "description": "Inspectable artifact produced by Profile source catalog."
+}

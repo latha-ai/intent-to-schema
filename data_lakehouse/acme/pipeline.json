@@ -1,0 +1,107 @@
+{
+  "business": "Acme Retail",
+  "status": "needs_business_and_data_validation",
+  "step_count": 7,
+  "intent": "intent.md",
+  "data": "data.json",
+  "star_schema": "pipeline_run/steps/05_compile_star_schema/output/star_schema.json",
+  "star_schema_mermaid": "pipeline_run/steps/05_compile_star_schema/output/star_schema_mermaid.txt",
+  "dashboard_contract": "pipeline_run/steps/06_generate_dashboard_contract/output/dashboard_contract.json",
+  "visualize": "Visualize.html",
+  "steps": [
+    {
+      "order": 1,
+      "name": "01_parse_intent",
+      "title": "Parse business intent",
+      "description": "intent.md -> business_requirements.json; review parsed goals, KPIs, users, and unresolved questions.",
+      "folder": "pipeline_run/steps/01_parse_intent",
+      "input": "pipeline_run/steps/01_parse_intent/input/input.json",
+      "output_folder": "pipeline_run/steps/01_parse_intent/output",
+      "process_log": "pipeline_run/steps/01_parse_intent/process.log",
+      "artifacts": [
+        "pipeline_run/steps/01_parse_intent/output/business_requirements.json"
+      ]
+    },
+    {
+      "order": 2,
+      "name": "02_profile_sources",
+      "title": "Profile source catalog",
+      "description": "data.json -> source_profile.json; review source entities, keys, grains, fields, relationships, and gaps.",
+      "folder": "pipeline_run/steps/02_profile_sources",
+      "input": "pipeline_run/steps/02_profile_sources/input/input.json",
+      "output_folder": "pipeline_run/steps/02_profile_sources/output",
+      "process_log": "pipeline_run/steps/02_profile_sources/process.log",
+      "artifacts": [
+        "pipeline_run/steps/02_profile_sources/output/source_profile.json"
+      ]
+    },
+    {
+      "order": 3,
+      "name": "03_map_business_concepts",
+      "title": "Map business concepts to source evidence",
+      "description": "requirements + source profile -> concept_mappings.json; review and confirm candidate KPI-to-source mappings.",
+      "folder": "pipeline_run/steps/03_map_business_concepts",
+      "input": "pipeline_run/steps/03_map_business_concepts/input/input.json",
+      "output_folder": "pipeline_run/steps/03_map_business_concepts/output",
+      "process_log": "pipeline_run/steps/03_map_business_concepts/process.log",
+      "artifacts": [
+        "pipeline_run/steps/03_map_business_concepts/output/concept_mappings.json"
+      ]
+    },
+    {
+      "order": 4,
+      "name": "04_validate_grain_relationships",
+      "title": "Validate grains, keys and relationships",
+      "description": "source profile + mappings -> validation_report.json; review grain, key, cardinality, and lineage findings.",
+      "folder": "pipeline_run/steps/04_validate_grain_relationships",
+      "input": "pipeline_run/steps/04_validate_grain_relationships/input/input.json",
+      "output_folder": "pipeline_run/steps/04_validate_grain_relationships/output",
+      "process_log": "pipeline_run/steps/04_validate_grain_relationships/process.log",
+      "artifacts": [
+        "pipeline_run/steps/04_validate_grain_relationships/output/validation_report.json"
+      ]
+    },
+    {
+      "order": 5,
+      "name": "05_compile_star_schema",
+      "title": "Compile candidate dimensional model",
+      "description": "mappings + validation -> star_schema.json and DDL; review facts, dimensions, measures, additivity, and source lineage.",
+      "folder": "pipeline_run/steps/05_compile_star_schema",
+      "input": "pipeline_run/steps/05_compile_star_schema/input/input.json",
+      "output_folder": "pipeline_run/steps/05_compile_star_schema/output",
+      "process_log": "pipeline_run/steps/05_compile_star_schema/process.log",
+      "artifacts": [
+        "pipeline_run/steps/05_compile_star_schema/output/star_schema.json",
+        "pipeline_run/steps/05_compile_star_schema/output/star_schema_ddl.sql",
+        "pipeline_run/steps/05_compile_star_schema/output/star_schema_mermaid.txt"
+      ]
+    },
+    {
+      "order": 6,
+      "name": "06_generate_dashboard_contract",
+      "title": "Generate dashboard data contract",
+      "description": "intent requirements + star schema -> dashboard_contract.json; review personas, pages, filters, KPI bindings, and drill-through behavior.",
+      "folder": "pipeline_run/steps/06_generate_dashboard_contract",
+      "input": "pipeline_run/steps/06_generate_dashboard_contract/input/input.json",
+      "output_folder": "pipeline_run/steps/06_generate_dashboard_contract/output",
+      "process_log": "pipeline_run/steps/06_generate_dashboard_contract/process.log",
+      "artifacts": [
+        "pipeline_run/steps/06_generate_dashboard_contract/output/dashboard_contract.json"
+      ]
+    },
+    {
+      "order": 7,
+      "name": "07_quality_gate",
+      "title": "Run quality gate and identify approvals",
+      "description": "schema + validation + requirements -> quality_report.json and run_summary.json; resolve blockers and confirm the release status.",
+      "folder": "pipeline_run/steps/07_quality_gate",
+      "input": "pipeline_run/steps/07_quality_gate/input/input.json",
+      "output_folder": "pipeline_run/steps/07_quality_gate/output",
+      "process_log": "pipeline_run/steps/07_quality_gate/process.log",
+      "artifacts": [
+        "pipeline_run/steps/07_quality_gate/output/quality_report.json",
+        "pipeline_run/steps/07_quality_gate/output/run_summary.json"
+      ]
+    }
+  ]
+}

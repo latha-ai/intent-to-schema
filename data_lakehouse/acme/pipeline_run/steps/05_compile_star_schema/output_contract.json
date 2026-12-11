@@ -1,0 +1,6 @@
+{
+  "step": "05_compile_star_schema",
+  "title": "Compile candidate star schema",
+  "output": "star_schema.json",
+  "description": "Inspectable artifact produced by Compile candidate star schema."
+}

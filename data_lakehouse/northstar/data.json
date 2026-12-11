@@ -1,0 +1,70 @@
+{
+  "catalog_name": "northstar_parcel_source_catalog",
+  "catalog_version": "0.1.0",
+  "catalog_status": "illustrative_source_contract_not_live_discovery",
+  "customer": "Northstar Parcel",
+  "description": "Synthetic parcel and claims source catalog.",
+  "sources": [
+    {"source_id":"tms","system":"Transport Management","domain":"delivery","entities":["shipment","route","delivery_event"]},
+    {"source_id":"network","system":"Depot and Carrier Management","domain":"network","entities":["depot","carrier"]},
+    {"source_id":"finance","system":"Cost Management","domain":"cost","entities":["route_cost"]},
+    {"source_id":"claims","system":"Claims Management","domain":"claims","entities":["claim"]}
+  ],
+  "entities": {
+    "shipment": {
+      "source":"tms","kind":"transaction","grain":"one row per shipment",
+      "primary_key":["shipment_id"],"history_available":true,"event_time":"ship_timestamp",
+      "fields":{"shipment_id":"string","ship_timestamp":"timestamp","promised_delivery_timestamp":"timestamp","actual_delivery_timestamp":"timestamp","depot_id":"string","route_id":"string","carrier_id":"string","service_type":"string","parcel_count":"integer","first_attempt_success":"boolean"},
+      "foreign_keys":[{"field":"depot_id","references":"depot.depot_id"},{"field":"route_id","references":"route.route_id"},{"field":"carrier_id","references":"carrier.carrier_id"}]
+    },
+    "route": {
+      "source":"tms","kind":"dimension","grain":"one row per route",
+      "primary_key":["route_id"],"history_available":true,
+      "fields":{"route_id":"string","route_name":"string","depot_id":"string","planned_stop_count":"integer","completed_flag":"boolean"},
+      "foreign_keys":[{"field":"depot_id","references":"depot.depot_id"}]
+    },
+    "delivery_event": {
+      "source":"tms","kind":"event_fact","grain":"one row per delivery scan",
+      "primary_key":["delivery_event_id"],"history_available":true,"event_time":"event_timestamp",
+      "fields":{"delivery_event_id":"string","shipment_id":"string","event_timestamp":"timestamp","event_type":"string","attempt_number":"integer","late_flag":"boolean"},
+      "foreign_keys":[{"field":"shipment_id","references":"shipment.shipment_id"}]
+    },
+    "depot": {
+      "source":"network","kind":"dimension","grain":"one row per depot",
+      "primary_key":["depot_id"],"history_available":true,
+      "fields":{"depot_id":"string","depot_name":"string","region":"string","country":"string"},
+      "foreign_keys":[]
+    },
+    "carrier": {
+      "source":"network","kind":"dimension","grain":"one row per carrier",
+      "primary_key":["carrier_id"],"history_available":true,
+      "fields":{"carrier_id":"string","carrier_name":"string","carrier_status":"string"},
+      "foreign_keys":[]
+    },
+    "route_cost": {
+      "source":"finance","kind":"periodic_fact","grain":"one row per route and operating day",
+      "primary_key":["route_cost_id"],"history_available":true,"event_time":"cost_date",
+      "fields":{"route_cost_id":"string","route_id":"string","cost_date":"date","labor_cost":"decimal","fuel_cost":"decimal","other_cost":"decimal"},
+      "foreign_keys":[{"field":"route_id","references":"route.route_id"}]
+    },
+    "claim": {
+      "source":"claims","kind":"lifecycle_fact","grain":"one row per claim",
+      "primary_key":["claim_id"],"history_available":true,"event_time":"claim_timestamp",
+      "fields":{"claim_id":"string","shipment_id":"string","claim_timestamp":"timestamp","claim_status":"string","settled_amount":"decimal","approved_flag":"boolean"},
+      "foreign_keys":[{"field":"shipment_id","references":"shipment.shipment_id"}]
+    }
+  },
+  "relationships": [
+    {"from":"shipment.depot_id","to":"depot.depot_id","cardinality":"many_to_one"},
+    {"from":"shipment.route_id","to":"route.route_id","cardinality":"many_to_one"},
+    {"from":"shipment.carrier_id","to":"carrier.carrier_id","cardinality":"many_to_one"},
+    {"from":"delivery_event.shipment_id","to":"shipment.shipment_id","cardinality":"many_to_one"},
+    {"from":"route_cost.route_id","to":"route.route_id","cardinality":"many_to_one"},
+    {"from":"claim.shipment_id","to":"shipment.shipment_id","cardinality":"many_to_one"}
+  ],
+  "known_source_gaps": [
+    {"gap_id":"G001","concept":"on_time_policy","reason":"The authoritative delivery window and eligible shipment population require confirmation."},
+    {"gap_id":"G002","concept":"cost_per_parcel_denominator","reason":"Labor and fuel normalization policy is not confirmed."},
+    {"gap_id":"G003","concept":"claim_denominator","reason":"Claim eligibility and approved claim timing require confirmation."}
+  ]
+}

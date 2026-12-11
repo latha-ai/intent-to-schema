@@ -1,0 +1,10 @@
+{
+  "step": "07_quality_gate",
+  "title": "Run quality gate and identify approvals",
+  "input_description": "schema + validation + requirements -> quality_report.json and run_summary.json; resolve blockers and confirm the release status.",
+  "inputs": {
+    "star_schema": "steps/05_compile_star_schema/output/star_schema.json",
+    "validation_report": "steps/04_validate_grain_relationships/output/validation_report.json",
+    "business_requirements": "steps/01_parse_intent/output/business_requirements.json"
+  }
+}

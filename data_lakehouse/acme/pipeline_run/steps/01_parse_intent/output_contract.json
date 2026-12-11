@@ -1,0 +1,6 @@
+{
+  "step": "01_parse_intent",
+  "title": "Parse business intent",
+  "output": "business_requirements.json",
+  "description": "Inspectable artifact produced by Parse business intent."
+}

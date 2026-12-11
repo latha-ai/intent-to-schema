@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Business Pipeline Visualizer</title>
+  <script type="module">
+    import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+    mermaid.initialize({ startOnLoad: false, theme: "default" });
+
+    const pipelineUrl = new URL("pipeline.json", location.href);
+    let manifestBase = "";
+    let manifest;
+
+    async function fetchText(url) {
+      const response = await fetch(url);
+      if (!response.ok) throw new Error(`Could not load ${url}: ${response.status}`);
+      return response.text();
+    }
+
+    async function setManifest(value) {
+      manifest = value;
+      manifestBase = manifestBase || new URL(".", location.href).href;
+      document.getElementById("business-title").textContent =
+        `${manifest.business || "Pipeline"} - ${manifest.step_count || manifest.steps.length} steps`;
+      const statusLabel = manifest.status === "needs_business_and_data_validation"
+        ? "confirm generated schema"
+        : manifest.status || "unknown";
+      document.getElementById("pipeline-status").textContent =
+        `Status: ${statusLabel}`;
+
+      renderResultLinks();
+      renderStepNavigation();
+      await renderSchema();
+    }
+
+    function link(path, label) {
+      if (!path) return "<span>Not provided</span>";
+      const url = new URL(path, manifestBase).href;
+      return `<a href="${url}" target="_blank"><code>${label || path}</code></a>`;
+    }
+
+    function renderResultLinks() {
+      document.getElementById("result-links").innerHTML = `
+        <div>User intent: ${link(manifest.intent, "intent.md")}</div>
+        <div>Source data: ${link(manifest.data, "data.json")}</div>
+        <div>Star schema: ${link(manifest.star_schema, "star_schema.json")}</div>
+        <div>Mermaid source: ${link(manifest.star_schema_mermaid, "star_schema_mermaid.txt")}</div>
+        <div>Dashboard contract: ${link(manifest.dashboard_contract, "dashboard_contract.json")}</div>
+      `;
+    }
+
+    function renderStepNavigation() {
+      const list = document.getElementById("step-list");
+      list.innerHTML = "";
+      manifest.steps.forEach((step, index) => {
+        const button = document.createElement("button");
+        button.textContent = `${String(step.order || index + 1).padStart(2, "0")} ${step.title}`;
+        button.addEventListener("click", () => showStep(step, button));
+        list.appendChild(button);
+        if (index === 0) showStep(step, button);
+      });
+    }
+
+    function showStep(step, button) {
+      document.querySelectorAll("#step-list button").forEach(item => item.classList.remove("active"));
+      button.classList.add("active");
+
+      const artifactLinks = (step.artifacts || []).map(path =>
+        `<li>${link(path, path)}</li>`
+      ).join("");
+
+      document.getElementById("step-details").innerHTML = `
+        <h2>${step.title}</h2>
+        <div class="meta">${step.description}</div>
+        <div class="paths">
+          <div>Folder: <code>${step.folder}</code></div>
+          <div>Input: ${link(step.input, step.input)}</div>
+          <div>Output folder: <code>${step.output_folder}</code></div>
+          <div>Process log: ${link(step.process_log, "process.log")}</div>
+        </div>
+        <h3>Artifacts</h3>
+        <ul>${artifactLinks || "<li>No artifacts</li>"}</ul>
+      `;
+    }
+
+    async function renderSchema() {
+      const sourceElement = document.getElementById("mermaid-source");
+      const diagramElement = document.getElementById("diagram");
+      if (!manifest.star_schema_mermaid) {
+        sourceElement.textContent = "Mermaid source unavailable.";
+        diagramElement.textContent = "No Mermaid diagram.";
+        return;
+      }
+
+      try {
+        const mermaidUrl = new URL(manifest.star_schema_mermaid, manifestBase);
+        const source = await fetchText(mermaidUrl);
+        sourceElement.textContent = source;
+        const { svg } = await mermaid.render("star-schema", source);
+        diagramElement.innerHTML = svg;
+      } catch (error) {
+        sourceElement.textContent = "";
+        diagramElement.innerHTML = `<p class="error">${error.message}</p>`;
+      }
+    }
+
+    (async () => {
+      try {
+        const manifestJson = await fetchText(pipelineUrl);
+        await setManifest(JSON.parse(manifestJson));
+      } catch (error) {
+        document.getElementById("step-details").innerHTML =
+          `<p class="error">${error.message}</p>`;
+      }
+    })();
+  </script>
+  <style>
+    :root { color-scheme: light dark; font-family: system-ui, sans-serif; }
+    body { margin: 0; background: #f4f6f8; color: #172033; }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 1.25rem; background: #172033; color: white; }
+    header div { display: flex; align-items: center; gap: 1rem; }
+    main { display: grid; grid-template-columns: 250px 1fr; min-height: 430px; }
+    nav { padding: 1rem; border-right: 1px solid #ccd3dc; background: #fff; }
+    nav button { width: 100%; text-align: left; margin-bottom: .5rem; padding: .75rem; border: 1px solid #ccd3dc; background: white; cursor: pointer; border-radius: 6px; }
+    nav button.active { border-color: #275da8; background: #eaf2ff; }
+    article { padding: 1.25rem; overflow: auto; }
+    .paths { display: grid; gap: .4rem; margin-bottom: 1rem; }
+    code, .meta { color: #667085; }
+    code { background: #e9edf2; padding: .15rem .35rem; border-radius: 4px; }
+    a { color: #275da8; }
+    ul { padding-left: 1.25rem; }
+    #diagram-section { display: grid; grid-template-columns: 38% 62%; border-top: 1px solid #ccd3dc; min-height: 420px; }
+    #diagram-section section { padding: 1rem; overflow: auto; }
+    #source-panel { border-right: 1px solid #ccd3dc; background: #fff; }
+    pre { white-space: pre-wrap; margin: 0; background: #111827; color: #e5e7eb; padding: 1rem; border-radius: 6px; }
+    #diagram { background: white; border-radius: 6px; min-height: 400px; overflow: auto; }
+    #diagram svg { max-width: 100%; }
+    .error { color: #b42318; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <strong id="business-title">Business Pipeline Visualizer</strong>
+      <span id="pipeline-status"></span>
+    </div>
+  </header>
+
+  <main>
+    <nav id="step-list" aria-label="Pipeline steps"></nav>
+    <article>
+      <h2>Business and result files</h2>
+      <div id="result-links" class="paths"></div>
+      <div id="step-details"></div>
+    </article>
+  </main>
+
+  <section id="diagram-section">
+    <section id="source-panel">
+      <h2>Star schema diagram source</h2>
+      <pre id="mermaid-source">Loading...</pre>
+    </section>
+    <section>
+      <h2>Star schema diagram</h2>
+      <div id="diagram">Loading...</div>
+    </section>
+  </section>
+</body>
+</html>

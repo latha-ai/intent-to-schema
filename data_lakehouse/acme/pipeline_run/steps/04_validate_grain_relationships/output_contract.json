@@ -1,0 +1,6 @@
+{
+  "step": "04_validate_grain_relationships",
+  "title": "Validate grain, keys and relationships",
+  "output": "validation_report.json",
+  "description": "Inspectable artifact produced by Validate grain, keys and relationships."
+}

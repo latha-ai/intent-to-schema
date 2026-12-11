@@ -1,0 +1,26 @@
+{
+  "business": "Northstar Parcel",
+  "status": "needs_business_and_data_validation",
+  "intent_stats": {
+    "goals": 4,
+    "personas": 3,
+    "workflows": 2,
+    "artifacts": 6,
+    "constraints": 4,
+    "kpis": 6,
+    "unresolved_questions": 3
+  },
+  "source_entities": 7,
+  "facts": 6,
+  "dimensions": 4,
+  "kpi_mappings": 6,
+  "quality_checks": {
+    "intent_parsed": true,
+    "kpis_extracted": 6,
+    "all_fact_grains_declared": true,
+    "all_kpis_have_mapping_record": true,
+    "unresolved_kpis_visible": true,
+    "source_relationships_checked": true
+  },
+  "artifacts": "data_lakehouse/<name>/pipeline_run/steps/<ordered-step>/output/"
+}

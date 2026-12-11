@@ -1,0 +1,275 @@
+{
+  "schema_name": "northstar_parcel_analytics_star_schema",
+  "schema_version": "0.1.0",
+  "status": "candidate_requires_business_and_data_validation",
+  "modeling_method": "business_intent_plus_source_catalog_compilation",
+  "dimensions": [
+    {
+      "name": "dim_date",
+      "key": "date_key",
+      "attributes": [
+        "calendar_date",
+        "day",
+        "week",
+        "month",
+        "quarter",
+        "year"
+      ],
+      "source_entity": null
+    },
+    {
+      "name": "dim_route",
+      "key": "route_key",
+      "source_entity": "route",
+      "source_key": "route_id",
+      "attributes": [
+        "route_id",
+        "route_name",
+        "depot_id",
+        "planned_stop_count",
+        "completed_flag"
+      ],
+      "history": true
+    },
+    {
+      "name": "dim_depot",
+      "key": "depot_key",
+      "source_entity": "depot",
+      "source_key": "depot_id",
+      "attributes": [
+        "depot_id",
+        "depot_name",
+        "region",
+        "country"
+      ],
+      "history": true
+    },
+    {
+      "name": "dim_carrier",
+      "key": "carrier_key",
+      "source_entity": "carrier",
+      "source_key": "carrier_id",
+      "attributes": [
+        "carrier_id",
+        "carrier_name",
+        "carrier_status"
+      ],
+      "history": true
+    }
+  ],
+  "facts": [
+    {
+      "grain": "one row at the source grain declared for the mapped entities",
+      "source_entities": [
+        "claim"
+      ],
+      "dimensions": [
+        "date",
+        "business_key"
+      ],
+      "measures": [
+        "mapped_measure_requires_validation"
+      ],
+      "fact_type": "candidate_generic_fact",
+      "additivity": "requires_measure_validation",
+      "name": "fact_claim_rate",
+      "validation_status": "candidate_valid"
+    },
+    {
+      "grain": "one row at the source grain declared for the mapped entities",
+      "source_entities": [
+        "shipment",
+        "route_cost",
+        "route"
+      ],
+      "dimensions": [
+        "date",
+        "business_key"
+      ],
+      "measures": [
+        "mapped_measure_requires_validation"
+      ],
+      "fact_type": "candidate_generic_fact",
+      "additivity": "requires_measure_validation",
+      "name": "fact_cost_per_parcel",
+      "validation_status": "candidate_valid"
+    },
+    {
+      "grain": "one row at the source grain declared for the mapped entities",
+      "source_entities": [
+        "shipment",
+        "delivery_event"
+      ],
+      "dimensions": [
+        "date",
+        "business_key"
+      ],
+      "measures": [
+        "mapped_measure_requires_validation"
+      ],
+      "fact_type": "candidate_generic_fact",
+      "additivity": "requires_measure_validation",
+      "name": "fact_first_attempt_delivery_rate",
+      "validation_status": "candidate_valid"
+    },
+    {
+      "grain": "one row at the source grain declared for the mapped entities",
+      "source_entities": [
+        "shipment",
+        "delivery_event",
+        "claim"
+      ],
+      "dimensions": [
+        "date",
+        "business_key"
+      ],
+      "measures": [
+        "mapped_measure_requires_validation"
+      ],
+      "fact_type": "candidate_generic_fact",
+      "additivity": "requires_measure_validation",
+      "name": "fact_on_time_delivery_rate",
+      "validation_status": "candidate_valid"
+    },
+    {
+      "grain": "one row at the source grain declared for the mapped entities",
+      "source_entities": [
+        "shipment",
+        "route_cost",
+        "route"
+      ],
+      "dimensions": [
+        "date",
+        "business_key"
+      ],
+      "measures": [
+        "mapped_measure_requires_validation"
+      ],
+      "fact_type": "candidate_generic_fact",
+      "additivity": "requires_measure_validation",
+      "name": "fact_parcels_per_route",
+      "validation_status": "candidate_valid"
+    },
+    {
+      "grain": "one row at the source grain declared for the mapped entities",
+      "source_entities": [
+        "claim",
+        "route_cost"
+      ],
+      "dimensions": [
+        "date",
+        "business_key"
+      ],
+      "measures": [
+        "mapped_measure_requires_validation"
+      ],
+      "fact_type": "candidate_generic_fact",
+      "additivity": "requires_measure_validation",
+      "name": "fact_settled_claim_cost",
+      "validation_status": "candidate_valid"
+    }
+  ],
+  "kpi_mappings": [
+    {
+      "kpi_id": "on_time_delivery_rate",
+      "business_name": "On-time delivery rate",
+      "candidate_fact": "fact_on_time_delivery_rate",
+      "candidate_source_entities": [
+        "shipment",
+        "delivery_event",
+        "claim"
+      ],
+      "candidate_source_fields": [],
+      "candidate_expression": null,
+      "mapping_status": "candidate_requires_field_and_formula_validation",
+      "missing_source_entities": [],
+      "business_meaning": "Delivered shipments inside the approved window divided by eligible deliveries",
+      "business_purpose": "Measure customer service"
+    },
+    {
+      "kpi_id": "first_attempt_delivery_rate",
+      "business_name": "First-attempt delivery rate",
+      "candidate_fact": "fact_first_attempt_delivery_rate",
+      "candidate_source_entities": [
+        "shipment",
+        "delivery_event"
+      ],
+      "candidate_source_fields": [],
+      "candidate_expression": null,
+      "mapping_status": "candidate_requires_field_and_formula_validation",
+      "missing_source_entities": [],
+      "business_meaning": "Successful first deliveries divided by attempted deliveries",
+      "business_purpose": "Reduce rework"
+    },
+    {
+      "kpi_id": "cost_per_parcel",
+      "business_name": "Cost per parcel",
+      "candidate_fact": "fact_cost_per_parcel",
+      "candidate_source_entities": [
+        "shipment",
+        "route_cost",
+        "route"
+      ],
+      "candidate_source_fields": [],
+      "candidate_expression": null,
+      "mapping_status": "candidate_requires_field_and_formula_validation",
+      "missing_source_entities": [],
+      "business_meaning": "Operating cost divided by delivered parcels",
+      "business_purpose": "Measure efficiency"
+    },
+    {
+      "kpi_id": "parcels_per_route",
+      "business_name": "Parcels per route",
+      "candidate_fact": "fact_parcels_per_route",
+      "candidate_source_entities": [
+        "shipment",
+        "route_cost",
+        "route"
+      ],
+      "candidate_source_fields": [],
+      "candidate_expression": null,
+      "mapping_status": "candidate_requires_field_and_formula_validation",
+      "missing_source_entities": [],
+      "business_meaning": "Delivered parcels divided by completed routes",
+      "business_purpose": "Understand route utilization"
+    },
+    {
+      "kpi_id": "claim_rate",
+      "business_name": "Claim rate",
+      "candidate_fact": "fact_claim_rate",
+      "candidate_source_entities": [
+        "claim"
+      ],
+      "candidate_source_fields": [],
+      "candidate_expression": null,
+      "mapping_status": "candidate_requires_field_and_formula_validation",
+      "missing_source_entities": [],
+      "business_meaning": "Approved claims divided by delivered shipments",
+      "business_purpose": "Measure loss and damage"
+    },
+    {
+      "kpi_id": "settled_claim_cost",
+      "business_name": "Settled claim cost",
+      "candidate_fact": "fact_settled_claim_cost",
+      "candidate_source_entities": [
+        "claim",
+        "route_cost"
+      ],
+      "candidate_source_fields": [],
+      "candidate_expression": null,
+      "mapping_status": "candidate_requires_field_and_formula_validation",
+      "missing_source_entities": [],
+      "business_meaning": "Approved and settled claim value",
+      "business_purpose": "Understand claim exposure"
+    }
+  ],
+  "modeling_rules": [
+    "One fact table per business process and declared grain.",
+    "Conformed dimensions are shared only where keys and semantics align.",
+    "Do not join facts at different grains without controlled aggregation.",
+    "Declare measure additivity and snapshot or transaction behavior.",
+    "Verify role-playing date keys, source history and late-arriving data.",
+    "Do not publish blocked or unmapped KPIs as computed values."
+  ],
+  "source_lineage": "Each KPI mapping lists candidate source entities and fields; verify against actual source records."
+}

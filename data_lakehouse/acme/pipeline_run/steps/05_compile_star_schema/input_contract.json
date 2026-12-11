@@ -1,0 +1,6 @@
+{
+  "step": "05_compile_star_schema",
+  "title": "Compile candidate star schema",
+  "input": "concept_mappings.json + validation_report.json",
+  "description": "Generate fact and dimension definitions, role-playing dates, grain, measures, and KPI lineage."
+}

@@ -1,0 +1,145 @@
+{
+  "validated_fact_candidates": [
+    {
+      "fact_name": "fact_claim_rate",
+      "grain": "one row at the source grain declared for the mapped entities",
+      "source_entities": [
+        "claim"
+      ],
+      "dimensions": [
+        "date",
+        "business_key"
+      ],
+      "measures": [
+        "mapped_measure_requires_validation"
+      ],
+      "fact_type": "candidate_generic_fact",
+      "validation_status": "candidate_valid",
+      "missing_source_entities": [],
+      "entities_without_primary_key": []
+    },
+    {
+      "fact_name": "fact_cost_per_parcel",
+      "grain": "one row at the source grain declared for the mapped entities",
+      "source_entities": [
+        "shipment",
+        "route_cost",
+        "route"
+      ],
+      "dimensions": [
+        "date",
+        "business_key"
+      ],
+      "measures": [
+        "mapped_measure_requires_validation"
+      ],
+      "fact_type": "candidate_generic_fact",
+      "validation_status": "candidate_valid",
+      "missing_source_entities": [],
+      "entities_without_primary_key": []
+    },
+    {
+      "fact_name": "fact_first_attempt_delivery_rate",
+      "grain": "one row at the source grain declared for the mapped entities",
+      "source_entities": [
+        "shipment",
+        "delivery_event"
+      ],
+      "dimensions": [
+        "date",
+        "business_key"
+      ],
+      "measures": [
+        "mapped_measure_requires_validation"
+      ],
+      "fact_type": "candidate_generic_fact",
+      "validation_status": "candidate_valid",
+      "missing_source_entities": [],
+      "entities_without_primary_key": []
+    },
+    {
+      "fact_name": "fact_on_time_delivery_rate",
+      "grain": "one row at the source grain declared for the mapped entities",
+      "source_entities": [
+        "shipment",
+        "delivery_event",
+        "claim"
+      ],
+      "dimensions": [
+        "date",
+        "business_key"
+      ],
+      "measures": [
+        "mapped_measure_requires_validation"
+      ],
+      "fact_type": "candidate_generic_fact",
+      "validation_status": "candidate_valid",
+      "missing_source_entities": [],
+      "entities_without_primary_key": []
+    },
+    {
+      "fact_name": "fact_parcels_per_route",
+      "grain": "one row at the source grain declared for the mapped entities",
+      "source_entities": [
+        "shipment",
+        "route_cost",
+        "route"
+      ],
+      "dimensions": [
+        "date",
+        "business_key"
+      ],
+      "measures": [
+        "mapped_measure_requires_validation"
+      ],
+      "fact_type": "candidate_generic_fact",
+      "validation_status": "candidate_valid",
+      "missing_source_entities": [],
+      "entities_without_primary_key": []
+    },
+    {
+      "fact_name": "fact_settled_claim_cost",
+      "grain": "one row at the source grain declared for the mapped entities",
+      "source_entities": [
+        "claim",
+        "route_cost"
+      ],
+      "dimensions": [
+        "date",
+        "business_key"
+      ],
+      "measures": [
+        "mapped_measure_requires_validation"
+      ],
+      "fact_type": "candidate_generic_fact",
+      "validation_status": "candidate_valid",
+      "missing_source_entities": [],
+      "entities_without_primary_key": []
+    }
+  ],
+  "relationship_validation": {
+    "relationship_count": 6,
+    "status": "structural_reference_check_only",
+    "note": "Cardinality and data-level referential integrity require profiling actual rows."
+  },
+  "issues": [
+    {
+      "type": "known_source_gap",
+      "gap_id": "G001",
+      "concept": "on_time_policy",
+      "detail": "The authoritative delivery window and eligible shipment population require confirmation."
+    },
+    {
+      "type": "known_source_gap",
+      "gap_id": "G002",
+      "concept": "cost_per_parcel_denominator",
+      "detail": "Labor and fuel normalization policy is not confirmed."
+    },
+    {
+      "type": "known_source_gap",
+      "gap_id": "G003",
+      "concept": "claim_denominator",
+      "detail": "Claim eligibility and approved claim timing require confirmation."
+    }
+  ]
+}
